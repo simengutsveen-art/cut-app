@@ -13,8 +13,9 @@ export function AboutScreen() {
       <Card>
         <h2 className="text-lg font-bold">Cut</h2>
         <p className="text-sm text-muted">
-          {settings.weeks}-ukers cut for {settings.person.name}. Alle data lagres bare på denne
-          enheten (IndexedDB). Ingen innlogging og ingen server.
+          {settings.weeks}-ukers cut
+          {settings.person.name.trim() ? ` for ${settings.person.name.trim()}` : ''}. Alle data
+          lagres bare på denne enheten (IndexedDB). Ingen innlogging og ingen server.
         </p>
         <dl className="mt-3 grid grid-cols-2 gap-2 text-sm">
           <dt className="text-muted">Planversjon</dt>
