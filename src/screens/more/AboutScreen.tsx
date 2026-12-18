@@ -1,10 +1,12 @@
 import { Card, Page, PageHeader, SectionTitle } from '../../components/ui';
 import { SCHEMA_VERSION } from '../../db';
+import { httpsUrl } from '../../lib/util';
 import { useAppData } from '../../state/appData';
 
 export function AboutScreen() {
   const { plan, installedSeedVersion, settings } = useAppData();
   const src = plan.imageSource;
+  const repoUrl = httpsUrl(src.repo);
   return (
     <Page>
       <PageHeader title="Om appen" back="/mer" />
@@ -44,9 +46,13 @@ export function AboutScreen() {
           Bird dog og McGill curl-up finnes ikke der og er tegnet for appen.
         </p>
         <p className="mt-1 text-sm break-all">
-          <a href={src.repo} target="_blank" rel="noreferrer" className="text-accent underline">
-            {src.repo}
-          </a>
+          {repoUrl ? (
+            <a href={repoUrl} target="_blank" rel="noreferrer" className="text-accent underline">
+              {src.repo}
+            </a>
+          ) : (
+            src.repo
+          )}
         </p>
         <p className="mt-2 text-sm text-muted">
           Bildene ligger i appen og fungerer uten nett. Grafer: Recharts. Lagring: Dexie.

@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { startPlan } from '../../src/data/progressOps';
 import { parseSeed } from '../../src/data/schema';
 import { applySeedUpdate, initDatabase, isNewerSeed, resetToSeed } from '../../src/data/seedSync';
+import { settingsToSave } from '../../src/lib/settings';
 import { fixtureSeed, freshDb, rawFixture } from '../helpers';
 
 function newerSeed() {
@@ -73,6 +74,30 @@ describe('seed-oppdatering', () => {
       startDate: '2026-10-09',
       planStarted: true,
       userModified: false,
+    });
+    db.close();
+  });
+
+  it('kcal-mål og standardmåltider endret i Innstillinger overlever en plan-oppdatering', async () => {
+    const db = freshDb();
+    await initDatabase(db, fixtureSeed());
+    const prev = (await db.settings.get('app'))!;
+    await db.settings.put(
+      settingsToSave(prev, {
+        ...prev,
+        currentKcalTarget: 2150,
+        standardMeals: { ...prev.standardMeals, frokost: 'F2' },
+      }),
+    );
+
+    const raw = rawFixture() as ReturnType<typeof fixtureSeed>;
+    raw.seedVersion = '2026-11-01';
+    raw.settings.kcalTarget = 2300;
+    await applySeedUpdate(db, parseSeed(raw));
+
+    expect(await db.settings.get('app')).toMatchObject({
+      currentKcalTarget: 2150,
+      standardMeals: { frokost: 'F2' },
     });
     db.close();
   });

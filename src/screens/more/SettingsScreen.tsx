@@ -30,26 +30,9 @@ import {
   flatSteps,
   type ActivityLevel,
 } from '../../lib/setup';
-import { stableStringify } from '../../lib/util';
+import { settingsToSave } from '../../lib/settings';
 import { useAppData } from '../../state/appData';
 import { SLOTS, WEEKDAY_KEYS, type AppSettings, type NumRange, type ThemePref } from '../../types';
-
-/** Feltene som kommer fra seed – endres de, røres de ikke av «Oppdater plan». */
-const SEED_KEYS: (keyof AppSettings)[] = [
-  'startWeightKg',
-  'startWaistCm',
-  'goalWeightRangeKg',
-  'goalWaistRangeCm',
-  'kcalTolerance',
-  'kcalFloor',
-  'proteinTargetG',
-  'plannedLossKgPerWeek',
-  'weeklySchedule',
-  'dislikedFoods',
-  'weeks',
-  'person',
-  'steps',
-];
 
 export function SettingsScreen() {
   const { settings, sessions, meals, seed, plan } = useAppData();
@@ -91,16 +74,7 @@ export function SettingsScreen() {
       setError(`Kcal-målet kan ikke være under gulvet (${formatNumber(next.kcalFloor)} kcal).`);
       return;
     }
-    const seedChanged = SEED_KEYS.some(
-      (k) => stableStringify(next[k]) !== stableStringify(settings[k]),
-    );
-    // Velger brukeren startdato selv, regnes planen som startet (og datoen beholdes ved plan-oppdatering).
-    const startChanged = next.startDate !== settings.startDate;
-    await db.settings.put({
-      ...next,
-      planStarted: settings.planStarted || startChanged,
-      userModified: settings.userModified || seedChanged,
-    });
+    await db.settings.put(settingsToSave(settings, next));
     setError(null);
     setSaved(true);
   };

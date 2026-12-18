@@ -17,6 +17,16 @@ function sortDeep(value: unknown): unknown {
   return value;
 }
 
+/** Gyldig https-lenke → normalisert href, ellers null (stopper javascript:- og data:-lenker). */
+export function httpsUrl(value: string): string | null {
+  try {
+    const url = new URL(value);
+    return url.protocol === 'https:' ? url.href : null;
+  } catch {
+    return null;
+  }
+}
+
 export function round(value: number, decimals = 0): number {
   const f = 10 ** decimals;
   return Math.round((value + Number.EPSILON) * f) / f;

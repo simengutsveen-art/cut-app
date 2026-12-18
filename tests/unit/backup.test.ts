@@ -135,6 +135,17 @@ describe('backup', () => {
     expect(!newer.ok && newer.error).toMatch(/nyere versjon/);
   });
 
+  it('avviser en backup med javascript:-lenke i bildekilden', async () => {
+    const db = await populated();
+    const backup = await exportBackup(db);
+    db.close();
+    const planRow = backup.tables.meta.find((m) => m.key === 'plan')!;
+    const plan = planRow.value as { imageSource: { repo: string } };
+    plan.imageSource.repo = 'javascript:alert(1)';
+
+    expect(parseBackup(JSON.stringify(backup)).ok).toBe(false);
+  });
+
   it('CSV med semikolon og desimalkomma', () => {
     const csv = dayLogsToCsv([
       {

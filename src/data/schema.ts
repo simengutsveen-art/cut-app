@@ -10,6 +10,7 @@ import type {
   SeedSession,
   WorkoutLog,
 } from '../types';
+import { httpsUrl } from '../lib/util';
 
 // ---------- Byggeklosser ----------
 
@@ -209,7 +210,7 @@ export const mealPrepRotationSchema = z.array(
 export const imageSourceSchema = z.object({
   name: z.string(),
   license: z.string(),
-  repo: z.string(),
+  repo: z.string().refine((v) => httpsUrl(v) !== null, 'Lenken må være en https-adresse.'),
   pathPattern: z.string(),
 });
 
