@@ -35,6 +35,7 @@ import { dayPlanFor, phaseForWeek, prescriptionForWeek } from '../../lib/prescri
 import { formatSets } from '../../lib/progression';
 import { useAppData } from '../../state/appData';
 import { WEEKDAY_KEYS, type Session, type WorkoutLog } from '../../types';
+import { persist } from '../../lib/saveErrors';
 
 export function TrainingOverview() {
   const { settings, plan, sessions, sessionsById, exercisesById } = useAppData();
@@ -112,7 +113,7 @@ export function TrainingOverview() {
           session={todaySession}
           week={status.week}
           done={todayDone}
-          onStart={() => void start(todaySession)}
+          onStart={() => persist(start(todaySession))}
         />
       ) : (
         <Card>
@@ -245,7 +246,7 @@ export function TrainingOverview() {
                 size="sm"
                 variant="secondary"
                 disabled={!!active}
-                onClick={() => void start(s)}
+                onClick={() => persist(start(s))}
                 aria-label={`Start økta ${s.name} nå`}
               >
                 Start

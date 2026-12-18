@@ -7,6 +7,7 @@ import { formatNumber } from '../lib/format';
 import { useAppData } from '../state/appData';
 import { IconPlay, IconX } from './icons';
 import { Button, Sheet } from './ui';
+import { persist } from '../lib/saveErrors';
 
 /** «Start nå» med et «Er du sikker?»-ark, så planen ikke startes ved et uhell. */
 export function StartPlanButton({
@@ -40,7 +41,7 @@ export function StartPlanButton({
             block
             onClick={() => {
               setOpen(false);
-              void startPlan(db, today);
+              persist(startPlan(db, today));
             }}
           >
             <IconPlay size={18} /> Ja, start planen

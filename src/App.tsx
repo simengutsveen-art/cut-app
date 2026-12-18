@@ -2,6 +2,7 @@ import { lazy } from 'react';
 import { createHashRouter, RouterProvider } from 'react-router-dom';
 import { AppShell } from './components/AppShell';
 import { Lazy } from './components/Lazy';
+import { SaveErrorBanner } from './components/SaveErrorBanner';
 import { FoodScreen } from './screens/food/FoodScreen';
 import { SetupScreen } from './screens/setup/SetupScreen';
 import { LogShortcutScreen } from './screens/today/LogShortcutScreen';
@@ -52,6 +53,7 @@ export function App() {
   return (
     <AppDataProvider>
       <RouterProvider router={router} future={{ v7_startTransition: true }} />
+      <SaveErrorBanner />
     </AppDataProvider>
   );
 }

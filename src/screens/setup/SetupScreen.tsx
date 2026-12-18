@@ -36,6 +36,7 @@ import {
 } from '../../lib/setup';
 import { useAppData } from '../../state/appData';
 import { WEEKDAY_KEYS, type AppSettings, type Session, type WeekdayKey } from '../../types';
+import { persist, saveErrorMessage } from '../../lib/saveErrors';
 
 type StepId = 'velkommen' | 'deg' | 'mal' | 'hverdag' | 'trening' | 'mer' | 'oppsummering';
 const STEPS: StepId[] = ['deg', 'mal', 'hverdag', 'trening', 'mer', 'oppsummering'];
@@ -210,8 +211,13 @@ export function SetupScreen() {
     }
     if (step === 'oppsummering') {
       setBusy(true);
-      await saveSetup(db, seed, toAnswers(draft), draft.exercises);
-      setFinished(true);
+      try {
+        await saveSetup(db, seed, toAnswers(draft), draft.exercises);
+        setFinished(true);
+      } catch (e) {
+        setError(saveErrorMessage(e));
+        setBusy(false);
+      }
       return;
     }
     go(STEPS[index + 1]);
@@ -221,10 +227,7 @@ export function SetupScreen() {
       <Welcome
         onStart={() => go('deg')}
         onRestore={() => navigate('/mer/backup')}
-        onSkip={async () => {
-          await skipSetup(db);
-          setFinished(true);
-        }}
+        onSkip={() => persist(skipSetup(db).then(() => setFinished(true)))}
       />
     );
   }

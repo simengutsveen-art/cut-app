@@ -30,6 +30,7 @@ import { dislikedHits, mealTotals, statusTone, type IntakeStatus } from '../../l
 import { useAppData } from '../../state/appData';
 import { SLOTS, type ExtraFood, type Meal, type Slot } from '../../types';
 import { DislikeWarning, EatenCheck, MacroLine } from './MealBits';
+import { persist } from '../../lib/saveErrors';
 
 export function FoodToday() {
   const today = useToday();
@@ -75,7 +76,7 @@ export function FoodToday() {
             slot={slot}
             day={day}
             onPick={() => setPicking(slot)}
-            onEaten={(eaten) => void setEaten(db, date, slot, eaten)}
+            onEaten={(eaten) => persist(setEaten(db, date, slot, eaten))}
           />
         ))}
       </div>
@@ -107,7 +108,7 @@ export function FoodToday() {
               </span>
               <IconButton
                 label={`Fjern ${x.name}`}
-                onClick={() => void removeExtra(db, date, x.id)}
+                onClick={() => persist(removeExtra(db, date, x.id))}
               >
                 <IconTrash size={20} />
               </IconButton>

@@ -20,6 +20,7 @@ import { kgStep } from '../../lib/progression';
 import { primeAudio } from '../../services/sound';
 import type { Exercise, SetLog, WorkoutExerciseLog } from '../../types';
 import type { ExerciseView } from './WorkoutScreen';
+import { persist } from '../../lib/saveErrors';
 
 const RIR_CHOICES = [0, 1, 2, 3, 4];
 
@@ -174,7 +175,7 @@ export function ExerciseCard({
               variant="secondary"
               size="sm"
               className="flex-1"
-              onClick={() => void addSet(db, logId, index)}
+              onClick={() => persist(addSet(db, logId, index))}
             >
               <IconPlus size={18} /> Sett
             </Button>
@@ -223,7 +224,7 @@ function SetList({
   const complete = (i: number) => {
     primeAudio();
     setEditing(null);
-    void completeSet(db, logId, exIndex, i, restSec);
+    persist(completeSet(db, logId, exIndex, i, restSec));
   };
 
   return (
@@ -252,10 +253,12 @@ function SetList({
                 kgStepValue={kgStepValue}
                 repStep={repStep}
                 loadType={exercise.loadType}
-                onChange={(patch) => void updateSet(db, logId, exIndex, i, patch)}
+                onChange={(patch) => persist(updateSet(db, logId, exIndex, i, patch))}
                 onDone={() => (set.done ? setEditing(null) : complete(i))}
                 onRemove={
-                  entry.sets.length > 1 ? () => void removeSet(db, logId, exIndex, i) : undefined
+                  entry.sets.length > 1
+                    ? () => persist(removeSet(db, logId, exIndex, i))
+                    : undefined
                 }
               />
             </li>
@@ -268,7 +271,7 @@ function SetList({
                 unitLabel={unitLabel}
                 onEdit={() => setEditing(i)}
                 onToggle={() =>
-                  set.done ? void uncompleteSet(db, logId, exIndex, i) : complete(i)
+                  set.done ? persist(uncompleteSet(db, logId, exIndex, i)) : complete(i)
                 }
               />
             </li>

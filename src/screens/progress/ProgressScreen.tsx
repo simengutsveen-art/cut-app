@@ -32,6 +32,7 @@ import { useAppData } from '../../state/appData';
 import { AttendanceChart, StepsChart, WaistChart, WeightChart, type XY } from './ProgressCharts';
 import { PhotosSection } from './PhotosSection';
 import { WeeklyCheck } from './WeeklyCheck';
+import { persist } from '../../lib/saveErrors';
 
 export function ProgressScreen() {
   const { settings, plan, seed } = useAppData();
@@ -212,7 +213,7 @@ export function ProgressScreen() {
           suffix="cm"
           min={40}
           max={200}
-          onCommit={(v) => void setWaist(db, today, v)}
+          onCommit={(v) => persist(setWaist(db, today, v))}
         />
         <p className="mt-1 text-xs text-muted">{guideText(plan.guides, 'maaling', 'livvidde')}</p>
       </Card>

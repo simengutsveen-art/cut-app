@@ -11,6 +11,7 @@ import { cx } from '../../lib/cx';
 import { addDaysISO } from '../../lib/dates';
 import { backAlert } from '../../lib/pain';
 import { useAppData } from '../../state/appData';
+import { persist } from '../../lib/saveErrors';
 
 const dotColor = { grønn: 'bg-good', gul: 'bg-warn', rød: 'bg-bad' } as const;
 
@@ -36,7 +37,7 @@ export function CoreScreen() {
           checked={done}
           onChange={(v) => {
             setDone(v);
-            void patchDayLog(db, today, { coreDone: v });
+            persist(patchDayLog(db, today, { coreDone: v }));
           }}
           label="Rutinen er gjort i dag"
         />

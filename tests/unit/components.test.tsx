@@ -1,10 +1,12 @@
-import { fireEvent, render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { useState } from 'react';
 import { MemoryRouter } from 'react-router-dom';
 import { describe, expect, it, vi } from 'vitest';
+import { SaveErrorBanner } from '../../src/components/SaveErrorBanner';
 import { Stepper } from '../../src/components/Stepper';
 import { InlineConfirm, NumberField } from '../../src/components/ui';
+import { reportSaveError } from '../../src/lib/saveErrors';
 
 function StepperHarness() {
   const [value, setValue] = useState(60);
@@ -73,5 +75,17 @@ describe('InlineConfirm', () => {
     await userEvent.click(screen.getByRole('button', { name: 'Ja, slett' }));
     expect(onConfirm).toHaveBeenCalledOnce();
     expect(confirmSpy).not.toHaveBeenCalled();
+  });
+});
+
+describe('SaveErrorBanner', () => {
+  it('viser et varsel når en lagring feiler, og kan lukkes', async () => {
+    vi.spyOn(console, 'error').mockImplementation(() => undefined);
+    render(<SaveErrorBanner />);
+    expect(screen.queryByRole('alert')).toBeNull();
+    act(() => reportSaveError(new Error('borte')));
+    expect(screen.getByRole('alert')).toHaveTextContent('Kunne ikke lagre.');
+    await userEvent.click(screen.getByRole('button', { name: 'Lukk' }));
+    expect(screen.queryByRole('alert')).toBeNull();
   });
 });

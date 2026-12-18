@@ -33,6 +33,7 @@ import {
 import { settingsToSave } from '../../lib/settings';
 import { useAppData } from '../../state/appData';
 import { SLOTS, WEEKDAY_KEYS, type AppSettings, type NumRange, type ThemePref } from '../../types';
+import { persist } from '../../lib/saveErrors';
 
 export function SettingsScreen() {
   const { settings, sessions, meals, seed, plan } = useAppData();
@@ -420,7 +421,7 @@ export function SettingsScreen() {
           checked={draft.keepAwake !== false}
           onChange={(v) => {
             set('keepAwake', v);
-            void db.settings.update('app', { keepAwake: v });
+            persist(db.settings.update('app', { keepAwake: v }));
           }}
           label="Hold skjermen på under økter"
           description="Så pausetimeren alltid er synlig. Bruker litt mer batteri."
@@ -433,7 +434,7 @@ export function SettingsScreen() {
           checked={draft.backCare !== false}
           onChange={(v) => {
             set('backCare', v);
-            void db.settings.update('app', { backCare: v });
+            persist(db.settings.update('app', { backCare: v }));
           }}
           label="Følg opp ryggen"
           description="Core-rutine og smerteskala på I dag."
@@ -447,7 +448,7 @@ export function SettingsScreen() {
           value={draft.theme}
           onChange={(v) => {
             set('theme', v);
-            void db.settings.update('app', { theme: v });
+            persist(db.settings.update('app', { theme: v }));
           }}
           options={[
             { value: 'dark', label: 'Mørkt' },
@@ -468,7 +469,7 @@ export function SettingsScreen() {
             Lagret.
           </p>
         )}
-        <Button size="lg" block onClick={() => void save()}>
+        <Button size="lg" block onClick={() => persist(save())}>
           Lagre innstillinger
         </Button>
       </div>

@@ -59,6 +59,7 @@ import { stepGoal } from '../../lib/progress';
 import { useAppData } from '../../state/appData';
 import { DaySummary } from '../food/FoodToday';
 import { EatenChips } from '../food/MealBits';
+import { persist } from '../../lib/saveErrors';
 
 const BACKUP_REMINDER_DAYS = 7;
 
@@ -250,7 +251,7 @@ export function TodayScreen() {
             placeholder={lastWeight?.weightKg ? formatNumber(lastWeight.weightKg, 1) : '0,0'}
             min={20}
             max={400}
-            onCommit={(v) => void saveField('weight', { weightKg: v })}
+            onCommit={(v) => persist(saveField('weight', { weightKg: v }))}
           />
         </MetricTile>
         <MetricTile
@@ -282,7 +283,7 @@ export function TodayScreen() {
             placeholder="0"
             min={0}
             max={200000}
-            onCommit={(v) => void saveField('steps', { steps: v })}
+            onCommit={(v) => persist(saveField('steps', { steps: v }))}
           />
         </MetricTile>
       </div>
@@ -368,7 +369,7 @@ export function TodayScreen() {
       <DaySummary day={day} compact />
       <EatenChips
         eaten={day.log.eaten}
-        onChange={(slot, eaten) => void setEaten(db, day.log.date, slot, eaten)}
+        onChange={(slot, eaten) => persist(setEaten(db, day.log.date, slot, eaten))}
       />
 
       {backCare && (
@@ -387,7 +388,7 @@ export function TodayScreen() {
               checked={coreDone}
               onChange={(v) => {
                 setCoreDone(v);
-                void patchDayLog(db, today, { coreDone: v });
+                persist(patchDayLog(db, today, { coreDone: v }));
               }}
               label="Core-rutinen er gjort"
               description={plan.coreRoutine.when}
@@ -398,7 +399,7 @@ export function TodayScreen() {
                 scale={plan.coreRoutine.painScale}
                 onChange={(v) => {
                   setPain(v);
-                  void patchDayLog(db, today, { pain: v });
+                  persist(patchDayLog(db, today, { pain: v }));
                 }}
               />
             </div>
@@ -410,7 +411,7 @@ export function TodayScreen() {
       <DayNote
         key={today}
         value={day.log.note ?? ''}
-        onSave={(note) => void patchDayLog(db, today, { note })}
+        onSave={(note) => persist(patchDayLog(db, today, { note }))}
       />
     </Page>
   );

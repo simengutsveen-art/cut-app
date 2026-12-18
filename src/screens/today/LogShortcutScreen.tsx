@@ -6,6 +6,7 @@ import { patchDayLog } from '../../data/dayLogs';
 import { db } from '../../db';
 import { formatDate, isValidISODate, todayISO } from '../../lib/dates';
 import { formatNumber, parseDecimal, parseInteger } from '../../lib/format';
+import { saveErrorMessage } from '../../lib/saveErrors';
 
 type Result =
   { ok: true; date: string; steps?: number; weight?: number } | { ok: false; error: string };
@@ -43,7 +44,9 @@ export function LogShortcutScreen() {
     void patchDayLog(db, date, {
       ...(steps !== undefined ? { steps } : {}),
       ...(weight !== undefined ? { weightKg: weight } : {}),
-    }).then(() => setResult({ ok: true, date, steps, weight }));
+    })
+      .then(() => setResult({ ok: true, date, steps, weight }))
+      .catch((e: unknown) => setResult({ ok: false, error: saveErrorMessage(e) }));
   }, [params]);
 
   return (

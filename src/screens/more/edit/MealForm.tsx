@@ -27,6 +27,7 @@ import { SLOTS, type Meal, type Slot } from '../../../types';
 import { DislikeWarning, MacroGrid } from '../../food/MealBits';
 import { EntityActions } from './EntityActions';
 import { FormPage, NotFound, SaveBar } from './FormBits';
+import { persist } from '../../../lib/saveErrors';
 
 const BACK = '/mer/data/maltider';
 
@@ -270,7 +271,7 @@ function MealEditor({ isNew, stored }: { isNew: boolean; stored: Meal }) {
         </Field>
       </Card>
 
-      <SaveBar onSave={() => void save()} error={error} saved={saved} dirty={dirty} />
+      <SaveBar onSave={() => persist(save())} error={error} saved={saved} dirty={dirty} />
       {!isNew && (
         <EntityActions table="meals" id={stored.id} entity={stored} onReset={() => markClean()} />
       )}

@@ -13,6 +13,7 @@ import { mealTotals } from '../../lib/nutrition';
 import { useAppData } from '../../state/appData';
 import { IngredientList } from './MealDetail';
 import { MacroLine } from './MealBits';
+import { persist } from '../../lib/saveErrors';
 
 export function MealPrepScreen() {
   const { settings, plan } = useAppData();
@@ -141,7 +142,7 @@ function PrepCard({ event, done, isToday }: { event: PrepEvent; done: boolean; i
         className="mt-3"
         block
         variant={done ? 'secondary' : 'primary'}
-        onClick={() => void patchDayLog(db, event.date, { prepDone: !done })}
+        onClick={() => persist(patchDayLog(db, event.date, { prepDone: !done }))}
       >
         <IconCheck /> {done ? 'Merk som ikke laget' : 'Merk som laget'}
       </Button>

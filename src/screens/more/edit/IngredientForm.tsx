@@ -19,6 +19,7 @@ import type { Ingredient } from '../../../types';
 import { EntityActions } from './EntityActions';
 import { trimList } from '../../../lib/util';
 import { FormPage, NotFound, SaveBar } from './FormBits';
+import { persist } from '../../../lib/saveErrors';
 
 const BACK = '/mer/data/ingredienser';
 
@@ -261,7 +262,7 @@ function IngredientEditor({
         </p>
       </Card>
 
-      <SaveBar onSave={() => void save()} error={error} saved={saved} dirty={dirty} />
+      <SaveBar onSave={() => persist(save())} error={error} saved={saved} dirty={dirty} />
       {!isNew && (
         <EntityActions
           table="ingredients"

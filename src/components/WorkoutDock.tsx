@@ -11,6 +11,7 @@ import { beep } from '../services/sound';
 import { useAppData } from '../state/appData';
 import type { WorkoutLog } from '../types';
 import { IconChevronRight, IconTimer } from './icons';
+import { persist } from '../lib/saveErrors';
 
 const REST_DONE_VISIBLE_MS = 60_000;
 
@@ -118,7 +119,7 @@ function RestTimer({ log }: { log: WorkoutLog }) {
           <button
             type="button"
             className="pressable min-h-12 rounded-2xl bg-surface-2/80 px-3.5 font-semibold"
-            onClick={() => void extendRest(db, log.id, 30)}
+            onClick={() => persist(extendRest(db, log.id, 30))}
           >
             +30 s
           </button>
@@ -126,7 +127,7 @@ function RestTimer({ log }: { log: WorkoutLog }) {
         <button
           type="button"
           className="pressable min-h-12 rounded-2xl bg-surface-2/80 px-3.5 font-semibold"
-          onClick={() => void setRest(db, log.id, null)}
+          onClick={() => persist(setRest(db, log.id, null))}
         >
           {finished ? 'Lukk' : 'Hopp over'}
         </button>

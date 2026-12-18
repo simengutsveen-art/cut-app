@@ -12,6 +12,7 @@ import {
 } from '../../lib/adjustments';
 import { useAppData } from '../../state/appData';
 import type { Adjustment } from '../../types';
+import { persist } from '../../lib/saveErrors';
 
 export function WeeklyCheck({
   rec,
@@ -129,7 +130,11 @@ export function WeeklyCheck({
             dismissed ? (
               <div className="mt-3 flex items-center justify-between gap-2">
                 <span className="text-sm text-muted">Utsatt denne uka.</span>
-                <Button size="sm" variant="ghost" onClick={() => void undismissCheck(db, rec.week)}>
+                <Button
+                  size="sm"
+                  variant="ghost"
+                  onClick={() => persist(undismissCheck(db, rec.week))}
+                >
                   Vis forslaget igjen
                 </Button>
               </div>
@@ -138,20 +143,22 @@ export function WeeklyCheck({
                 <Button
                   variant="secondary"
                   className="flex-1"
-                  onClick={() => void dismissCheck(db, rec.week)}
+                  onClick={() => persist(dismissCheck(db, rec.week))}
                 >
                   Ikke nå
                 </Button>
                 <Button
                   className="flex-1"
                   onClick={() =>
-                    void acceptAdjustment(db, {
-                      date: today,
-                      week: rec.week,
-                      ruleId: rec.rule.id,
-                      kcalDelta: rec.kcalDelta,
-                      stepsDelta: rec.stepsDelta,
-                    })
+                    persist(
+                      acceptAdjustment(db, {
+                        date: today,
+                        week: rec.week,
+                        ruleId: rec.rule.id,
+                        kcalDelta: rec.kcalDelta,
+                        stepsDelta: rec.stepsDelta,
+                      }),
+                    )
                   }
                 >
                   Godta

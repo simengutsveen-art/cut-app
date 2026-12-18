@@ -22,6 +22,7 @@ import { useAppData } from '../../../state/appData';
 import type { PrescribedExercise, RepUnit, Session } from '../../../types';
 import { EntityActions } from './EntityActions';
 import { FormPage, NotFound, SaveBar } from './FormBits';
+import { persist } from '../../../lib/saveErrors';
 
 const BACK = '/mer/data/okter';
 
@@ -299,7 +300,7 @@ function SessionEditor({ isNew, stored }: { isNew: boolean; stored: Session }) {
         <IconPlus size={18} /> Legg til øvelse
       </Button>
 
-      <SaveBar onSave={() => void save()} error={error} saved={saved} dirty={dirty} />
+      <SaveBar onSave={() => persist(save())} error={error} saved={saved} dirty={dirty} />
       {!isNew && (
         <EntityActions
           table="sessions"

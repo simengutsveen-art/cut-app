@@ -6,6 +6,7 @@ import { db } from '../../db';
 import { formatDate } from '../../lib/dates';
 import { compressImage } from '../../services/images';
 import type { Measurement } from '../../types';
+import { persist } from '../../lib/saveErrors';
 
 function BlobImage({ blob, alt, className }: { blob: Blob; alt: string; className?: string }) {
   const url = useMemo(() => URL.createObjectURL(blob), [blob]);
@@ -64,7 +65,7 @@ export function PhotosSection({
           className="sr-only"
           tabIndex={-1}
           aria-label="Ta progresjonsbilde"
-          onChange={(e) => void onFiles(e.target.files)}
+          onChange={(e) => persist(onFiles(e.target.files))}
         />
         <input
           ref={libraryRef}
@@ -74,7 +75,7 @@ export function PhotosSection({
           className="sr-only"
           tabIndex={-1}
           aria-label="Velg progresjonsbilder"
-          onChange={(e) => void onFiles(e.target.files)}
+          onChange={(e) => persist(onFiles(e.target.files))}
         />
       </div>
       <p className="mt-2 text-xs text-muted">Bildene lagres bare på denne telefonen.</p>
@@ -120,7 +121,7 @@ export function PhotosSection({
                     className="absolute top-0 right-0 min-h-11 rounded-lg bg-bad px-2 text-xs font-bold text-on-status"
                     onClick={() => {
                       setConfirmKey(null);
-                      void removePhoto(db, p.date, p.index);
+                      persist(removePhoto(db, p.date, p.index));
                     }}
                   >
                     Slett?

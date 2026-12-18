@@ -23,6 +23,7 @@ import { useAppData } from '../../../state/appData';
 import type { Exercise } from '../../../types';
 import { EntityActions } from './EntityActions';
 import { FormPage, NotFound, SaveBar } from './FormBits';
+import { persist } from '../../../lib/saveErrors';
 
 const BACK = '/mer/data/ovelser';
 
@@ -244,7 +245,7 @@ function ExerciseEditor({ isNew, stored }: { isNew: boolean; stored: Exercise })
         )}
       </Card>
 
-      <SaveBar onSave={() => void save()} error={error} saved={saved} dirty={dirty} />
+      <SaveBar onSave={() => persist(save())} error={error} saved={saved} dirty={dirty} />
       {!isNew && (
         <EntityActions
           table="exercises"
