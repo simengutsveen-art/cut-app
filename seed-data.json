@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "seedVersion": "2026-10-19",
+  "seedVersion": "2026-12-21",
   "generatedFrom": "12-ukers cut-plan (Claude Docs) + Cut-tracker.xlsx",
   "disclaimer": "Næringsverdier er typiske verdier fra norske deklarasjoner (ca.). Priser er fra SeSum 9. okt. 2026 (priceSource=sesum-2026-10-09) eller anslag (priceSource=anslag). Ikke medisinske råd.",
   "settings": {
@@ -1421,8 +1421,27 @@
       "backNote": null
     },
     {
+      "id": "skra_smith_press",
+      "name": "Skrå Smith-press (30°)",
+      "imageSourceId": "Smith_Machine_Incline_Bench_Press",
+      "loadType": "stang_overkropp",
+      "primaryMuscles": [
+        "øvre bryst",
+        "fremre skulder",
+        "triceps"
+      ],
+      "cues": [
+        "Benk på ca. 30°",
+        "Senk stanga til øvre bryst på 2–3 sek, hold 1 sek nederst",
+        "Albuene i ca. 45°"
+      ],
+      "alternative": null,
+      "perSide": false,
+      "backNote": null
+    },
+    {
       "id": "skra_manualpress",
-      "name": "Skrå manualpress (30°)",
+      "name": "Skrå manualpress (15–20°)",
       "imageSourceId": "Incline_Dumbbell_Press",
       "loadType": "manualer",
       "primaryMuscles": [
@@ -1430,8 +1449,43 @@
         "skulder"
       ],
       "cues": [
-        "Benk på ca. 30°",
-        "Kontrollert ned, press opp og litt inn"
+        "Benk på 15–20°",
+        "Kontrollert ned til dyp strekk",
+        "Press opp og litt inn"
+      ],
+      "alternative": null,
+      "perSide": false,
+      "backNote": null
+    },
+    {
+      "id": "kabelflyes_lav_hoy",
+      "name": "Kabelflyes fra lav til høy",
+      "imageSourceId": "Low_Cable_Crossover",
+      "loadType": "kabel",
+      "primaryMuscles": [
+        "øvre bryst"
+      ],
+      "cues": [
+        "Kablene i lav posisjon",
+        "Før hendene opp mot haka",
+        "Hold 1 sek i toppen"
+      ],
+      "alternative": null,
+      "perSide": false,
+      "backNote": null
+    },
+    {
+      "id": "brystpress_maskin",
+      "name": "Brystpress i maskin",
+      "imageSourceId": "Machine_Bench_Press",
+      "loadType": "maskin_overkropp",
+      "primaryMuscles": [
+        "bryst",
+        "triceps"
+      ],
+      "cues": [
+        "Kontrollert ned",
+        "Ingen pause i toppen"
       ],
       "alternative": null,
       "perSide": false,
@@ -2037,13 +2091,13 @@
       "weekday": 1,
       "exercises": [
         {
-          "exerciseId": "benkpress",
+          "exerciseId": "skra_smith_press",
           "sets": 4,
-          "repMin": 5,
-          "repMax": 8,
-          "rir": "2",
-          "restSec": 150,
-          "startWeightNote": "60 kg",
+          "repMin": 6,
+          "repMax": 10,
+          "rir": "1-2",
+          "restSec": 180,
+          "startWeightNote": "40 kg",
           "unit": "reps"
         },
         {
@@ -2057,30 +2111,30 @@
           "unit": "reps"
         },
         {
-          "exerciseId": "skulderpress_sittende",
-          "sets": 3,
-          "repMin": 6,
-          "repMax": 10,
-          "rir": "2",
-          "restSec": 120,
-          "startWeightNote": "16–17,5 kg",
-          "unit": "reps"
-        },
-        {
-          "exerciseId": "sidehev_manualer",
-          "sets": 4,
-          "repMin": 12,
-          "repMax": 20,
-          "rir": "0-1",
-          "restSec": 60,
-          "startWeightNote": "8–10 kg",
-          "unit": "reps"
-        },
-        {
-          "exerciseId": "pec_deck",
+          "exerciseId": "kabelflyes_lav_hoy",
           "sets": 3,
           "repMin": 12,
           "repMax": 15,
+          "rir": "0-1",
+          "restSec": 90,
+          "startWeightNote": "Test",
+          "unit": "reps"
+        },
+        {
+          "exerciseId": "brystpress_maskin",
+          "sets": 3,
+          "repMin": 8,
+          "repMax": 12,
+          "rir": "1",
+          "restSec": 120,
+          "startWeightNote": "Test",
+          "unit": "reps"
+        },
+        {
+          "exerciseId": "sidehev_kabel",
+          "sets": 4,
+          "repMin": 12,
+          "repMax": 20,
           "rir": "0-1",
           "restSec": 60,
           "startWeightNote": "Test",
@@ -2092,7 +2146,7 @@
           "repMin": 10,
           "repMax": 15,
           "rir": "1",
-          "restSec": 60,
+          "restSec": 75,
           "startWeightNote": "Test",
           "unit": "reps"
         },
@@ -2102,7 +2156,7 @@
           "repMin": 10,
           "repMax": 15,
           "rir": "1",
-          "restSec": 60,
+          "restSec": 75,
           "startWeightNote": "Test",
           "unit": "reps"
         }
@@ -2500,7 +2554,7 @@
         12
       ],
       "setsDelta": 0,
-      "note": "Test benk og skulderpress på RIR 1. Ta bilder og mål."
+      "note": "Test skrå Smith-press og skulderpress på RIR 1. Ta bilder og mål."
     }
   ],
   "progression": {

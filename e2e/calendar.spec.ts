@@ -57,14 +57,17 @@ test('avslutt planen fra kalenderen, og start på nytt', async ({ page }) => {
 test('øvelsesanimasjon: start og slutt veksler, og kan pauses', async ({ page }) => {
   await startApp(page);
   await page.getByRole('button', { name: 'Start Push' }).click();
-  const bench = page.getByRole('article', { name: 'Benkpress' });
-  await expect(bench.getByRole('img', { name: 'Benkpress – start' })).toBeVisible();
-  await expect(bench.getByRole('img', { name: 'Benkpress – slutt' })).toBeAttached();
+  const bench = page.getByRole('article', { name: 'Skrå Smith-press (30°)' });
+  await expect(bench.getByRole('img', { name: 'Skrå Smith-press (30°) – start' })).toBeVisible();
+  await expect(bench.getByRole('img', { name: 'Skrå Smith-press (30°) – slutt' })).toBeAttached();
 
   await bench.getByRole('button', { name: 'Pause animasjon' }).click();
   await expect(bench.getByRole('button', { name: 'Spill animasjon' })).toBeVisible();
   const toggle = bench.getByRole('button', { name: /^Vis (slutt|start)$/ });
   if ((await toggle.textContent()) === 'Vis slutt') await toggle.click();
   await expect(bench.getByText('Slutt', { exact: true })).toBeVisible();
-  await expect(bench.getByRole('img', { name: 'Benkpress – slutt' })).toHaveCSS('opacity', '1');
+  await expect(bench.getByRole('img', { name: 'Skrå Smith-press (30°) – slutt' })).toHaveCSS(
+    'opacity',
+    '1',
+  );
 });

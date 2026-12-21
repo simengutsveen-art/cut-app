@@ -79,7 +79,7 @@ test('offline: alle faner og øvelsesbilder fungerer etter første lasting', asy
 
     // Øvelsesbilder i en økt og i core-rutinen.
     await page.getByRole('button', { name: 'Start Push' }).click();
-    await expect(page.getByRole('img', { name: 'Benkpress – start' })).toBeVisible();
+    await expect(page.getByRole('img', { name: 'Skrå Smith-press (30°) – start' })).toBeVisible();
     let images = await allImagesLoaded(page);
     expect(images.total).toBeGreaterThanOrEqual(2);
     expect(images.broken).toEqual([]);

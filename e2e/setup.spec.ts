@@ -67,7 +67,7 @@ test('oppsett for en ny bruker: egne mål, 16 uker, tre treningsdager og egne ø
   const push = page.getByRole('region', { name: 'Øvelser i Push' });
   await expect(push).toContainText('7 øvelser');
   await push.getByRole('button', { name: 'Endre øvelser i Push' }).click();
-  await push.getByRole('button', { name: 'Fjern Pec deck' }).click();
+  await push.getByRole('button', { name: 'Fjern Brystpress i maskin' }).click();
   await expect(push).toContainText('6 øvelser');
   const legs = page.getByRole('region', { name: 'Øvelser i Bein' });
   await legs.getByRole('button', { name: 'Endre øvelser i Bein' }).click();

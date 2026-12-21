@@ -13,8 +13,8 @@ test('Push-økt: logg 3 sett, lukk siden midt i, åpne igjen og fullfør', async
   await page.getByRole('button', { name: 'Start Push' }).click();
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Push');
 
-  const bench = page.getByRole('article', { name: 'Benkpress' });
-  await expect(bench.getByText('3 × 5–8 · RIR 3')).toBeVisible();
+  const bench = page.getByRole('article', { name: 'Skrå Smith-press (30°)' });
+  await expect(bench.getByText('3 × 6–10 · RIR 3')).toBeVisible();
   for (const n of [1, 2, 3]) {
     await page.getByRole('button', { name: `Sett ${n} ferdig` }).click();
   }
@@ -28,21 +28,23 @@ test('Push-økt: logg 3 sett, lukk siden midt i, åpne igjen og fullfør', async
   await again.goto('./');
   await again.getByRole('link', { name: /Push pågår/ }).click();
   await expect(again.getByText('3 av 15 sett ferdig')).toBeVisible();
-  await expect(again.getByRole('article', { name: 'Benkpress' }).getByText('3/3')).toBeVisible();
+  await expect(
+    again.getByRole('article', { name: 'Skrå Smith-press (30°)' }).getByText('3/3'),
+  ).toBeVisible();
 
   await again.getByRole('button', { name: 'Fullfør økt' }).click();
   // Oppsummering: tid, sett, volum og PR
   const summary = again.getByRole('region', { name: 'Oppsummering' });
   await expect(summary).toBeVisible();
   await expect(summary).toContainText('Sett3');
-  await expect(summary).toContainText('Volum900 kg');
+  await expect(summary).toContainText('Volum720 kg');
   await summary.getByRole('button', { name: 'Ferdig' }).click();
   await expect(again.getByText('Fullført i dag')).toBeVisible();
   await again
     .getByRole('navigation', { name: 'Hovedmeny' })
     .getByRole('link', { name: 'Trening' })
     .click();
-  await expect(again.getByRole('link', { name: /Benkpress/ })).toBeVisible();
+  await expect(again.getByRole('link', { name: /Skrå Smith-press/ })).toBeVisible();
 });
 
 test('feiltrykk på Start: økta kan stoppes med ett trykk når ingen sett er logget', async ({
