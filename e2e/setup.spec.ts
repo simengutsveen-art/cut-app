@@ -71,7 +71,7 @@ test('oppsett for en ny bruker: egne mål, 16 uker, tre treningsdager og egne ø
   await expect(push).toContainText('6 øvelser');
   const legs = page.getByRole('region', { name: 'Øvelser i Bein' });
   await legs.getByRole('button', { name: 'Endre øvelser i Bein' }).click();
-  await legs.getByLabel('Legg til øvelse i Bein').selectOption({ label: 'Beinpress' });
+  await legs.getByLabel('Legg til øvelse i Bein').selectOption({ label: 'Hack squat' });
   await expect(legs).toContainText('9 øvelser');
   await page.getByRole('button', { name: 'Neste' }).click();
 

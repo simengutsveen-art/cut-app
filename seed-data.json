@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "seedVersion": "2026-12-21",
+  "seedVersion": "2026-12-21.3",
   "generatedFrom": "12-ukers cut-plan (Claude Docs) + Cut-tracker.xlsx",
   "disclaimer": "Næringsverdier er typiske verdier fra norske deklarasjoner (ca.). Priser er fra SeSum 9. okt. 2026 (priceSource=sesum-2026-10-09) eller anslag (priceSource=anslag). Ikke medisinske råd.",
   "settings": {
@@ -1640,6 +1640,22 @@
       "backNote": null
     },
     {
+      "id": "straight_arm_pulldown",
+      "name": "Straight-arm pulldown (tau)",
+      "imageSourceId": "Rope_Straight-Arm_Pulldown",
+      "loadType": "kabel",
+      "primaryMuscles": [
+        "rygg"
+      ],
+      "cues": [
+        "Nesten strake armer",
+        "Før tauet ned til lårene"
+      ],
+      "alternative": null,
+      "perSide": false,
+      "backNote": null
+    },
+    {
       "id": "brystst_roing",
       "name": "Brystsupportert roing (T-bar/maskin)",
       "imageSourceId": "Lying_T-Bar_Row",
@@ -1825,6 +1841,23 @@
       "backNote": null
     },
     {
+      "id": "smith_split_squat",
+      "name": "Split squat i Smith-maskin",
+      "imageSourceId": "Smith_Single-Leg_Split_Squat",
+      "loadType": "maskin_underkropp",
+      "primaryMuscles": [
+        "lår",
+        "sete"
+      ],
+      "cues": [
+        "Langt steg",
+        "Gå rett ned"
+      ],
+      "alternative": null,
+      "perSide": true,
+      "backNote": null
+    },
+    {
       "id": "leg_curl_liggende",
       "name": "Liggende leg curl",
       "imageSourceId": "Lying_Leg_Curls",
@@ -1835,6 +1868,22 @@
       "cues": [
         "Hofta ned i benken",
         "Rolig ned"
+      ],
+      "alternative": null,
+      "perSide": false,
+      "backNote": null
+    },
+    {
+      "id": "leg_curl_sittende",
+      "name": "Sittende leg curl",
+      "imageSourceId": "Seated_Leg_Curl",
+      "loadType": "maskin_underkropp",
+      "primaryMuscles": [
+        "baklår"
+      ],
+      "cues": [
+        "Len deg litt fram",
+        "Senk vekten rolig"
       ],
       "alternative": null,
       "perSide": false,
@@ -1872,6 +1921,23 @@
       "backNote": "Ikke svai i korsryggen på toppen"
     },
     {
+      "id": "glute_kickback_kabel",
+      "name": "Glute kickback i kabel",
+      "imageSourceId": "One-Legged_Cable_Kickback",
+      "loadType": "kabel",
+      "primaryMuscles": [
+        "sete"
+      ],
+      "cues": [
+        "Ankelmansjett i lav kabel",
+        "Spark bakover og litt ut",
+        "Ikke svai i korsryggen"
+      ],
+      "alternative": null,
+      "perSide": true,
+      "backNote": null
+    },
+    {
       "id": "tahev_staende",
       "name": "Stående tåhev",
       "imageSourceId": "Standing_Calf_Raises",
@@ -1906,17 +1972,37 @@
     },
     {
       "id": "kabelroing",
-      "name": "Sittende kabelroing",
+      "name": "Sittende kabelroing (V-grep)",
       "imageSourceId": "Seated_Cable_Rows",
       "loadType": "kabel",
       "primaryMuscles": [
-        "rygg"
+        "rygg",
+        "biceps"
       ],
       "cues": [
-        "Rett rygg",
-        "Trekk mot navlen"
+        "Rett rygg, bryst opp",
+        "Trekk V-grepet mot navlen",
+        "Klem skulderbladene sammen bak"
       ],
       "alternative": null,
+      "perSide": false,
+      "backNote": null
+    },
+    {
+      "id": "hoy_roing",
+      "name": "Høy roing (maskin)",
+      "imageSourceId": "Leverage_High_Row",
+      "loadType": "maskin_overkropp",
+      "primaryMuscles": [
+        "rygg",
+        "bakre skulder"
+      ],
+      "cues": [
+        "Lås lårene under puten",
+        "Trekk albuene ned og bak mot hofta",
+        "Ikke vipp overkroppen bakover"
+      ],
+      "alternative": "nedtrekk_bredt",
       "perSide": false,
       "backNote": null
     },
@@ -2068,6 +2154,23 @@
       "backNote": null
     },
     {
+      "id": "cable_crunch",
+      "name": "Cable crunch",
+      "imageSourceId": "Cable_Crunch",
+      "loadType": "kabel",
+      "primaryMuscles": [
+        "mage"
+      ],
+      "cues": [
+        "Knestående, tauet ved hodet",
+        "Krøll ribbeina mot bekkenet",
+        "Hold hofta i ro"
+      ],
+      "alternative": "hengende_kneloft",
+      "perSide": false,
+      "backNote": "Kjennes ryggen dagen etter, bytt til hengende kneløft"
+    },
+    {
       "id": "dead_bug",
       "name": "Dead bug",
       "imageSourceId": "Dead_Bug",
@@ -2172,40 +2275,42 @@
           "sets": 4,
           "repMin": 6,
           "repMax": 10,
-          "rir": "2",
+          "rir": "1-2",
+          "restSec": 150,
+          "startWeightNote": "Test",
+          "unit": "reps",
+          "note": "Senk deg på 2–3 s. Bytt til nedtrekk bredt grep hvis du ikke klarer 6 reps"
+        },
+        {
+          "exerciseId": "hoy_roing",
+          "sets": 4,
+          "repMin": 8,
+          "repMax": 12,
+          "rir": "1-2",
           "restSec": 120,
           "startWeightNote": "Test",
           "unit": "reps",
-          "note": "Bytt til nedtrekk bredt grep hvis du ikke klarer 6 reps"
-        },
-        {
-          "exerciseId": "brystst_roing",
-          "sets": 4,
-          "repMin": 6,
-          "repMax": 10,
-          "rir": "2",
-          "restSec": 120,
-          "startWeightNote": "Test",
-          "unit": "reps"
+          "note": "Lås lårene og ikke vipp overkroppen. Ingen lårpute: bytt til nedtrekk bredt grep"
         },
         {
           "exerciseId": "enarms_roing",
           "sets": 3,
-          "repMin": 8,
+          "repMin": 10,
           "repMax": 12,
-          "rir": "1-2",
+          "rir": "1",
           "restSec": 90,
           "startWeightNote": "26–30 kg",
-          "unit": "reps"
+          "unit": "reps",
+          "note": "Trekk mot hofta"
         },
         {
-          "exerciseId": "face_pull",
+          "exerciseId": "straight_arm_pulldown",
           "sets": 3,
           "repMin": 12,
           "repMax": 15,
-          "rir": "1",
-          "restSec": 60,
-          "startWeightNote": "Lett",
+          "rir": "0-1",
+          "restSec": 75,
+          "startWeightNote": "Test",
           "unit": "reps"
         },
         {
@@ -2246,15 +2351,15 @@
       "weekday": 4,
       "exercises": [
         {
-          "exerciseId": "hack_squat",
+          "exerciseId": "beinpress",
           "sets": 4,
-          "repMin": 6,
-          "repMax": 10,
-          "rir": "2",
+          "repMin": 8,
+          "repMax": 12,
+          "rir": "1-2",
           "restSec": 150,
           "startWeightNote": "Test",
           "unit": "reps",
-          "note": "Beinpress er greit alternativ"
+          "note": "Så dypt du kan uten at korsryggen løfter seg fra setet"
         },
         {
           "exerciseId": "kneboy",
@@ -2269,32 +2374,22 @@
           "activeFromWeek": 8
         },
         {
-          "exerciseId": "rumensk_markloft",
-          "sets": 3,
+          "exerciseId": "leg_curl_sittende",
+          "sets": 4,
           "repMin": 8,
-          "repMax": 10,
-          "rir": "3 (uke 1–4), deretter 2",
-          "restSec": 120,
-          "startWeightNote": "40 kg / 2×16 kg",
+          "repMax": 12,
+          "rir": "1",
+          "restSec": 90,
+          "startWeightNote": "Test",
           "unit": "reps"
         },
         {
-          "exerciseId": "bulgarsk_utfall",
+          "exerciseId": "smith_split_squat",
           "sets": 3,
           "repMin": 8,
           "repMax": 12,
           "rir": "1-2",
           "restSec": 90,
-          "startWeightNote": "2×8 kg",
-          "unit": "reps"
-        },
-        {
-          "exerciseId": "leg_curl_liggende",
-          "sets": 3,
-          "repMin": 10,
-          "repMax": 12,
-          "rir": "1",
-          "restSec": 60,
           "startWeightNote": "Test",
           "unit": "reps"
         },
@@ -2309,17 +2404,28 @@
           "unit": "reps"
         },
         {
-          "exerciseId": "hip_thrust",
+          "exerciseId": "glute_kickback_kabel",
           "sets": 3,
-          "repMin": 8,
-          "repMax": 12,
-          "rir": "2",
-          "restSec": 90,
-          "startWeightNote": "60 kg",
-          "unit": "reps"
+          "repMin": 12,
+          "repMax": 15,
+          "rir": "1",
+          "restSec": 60,
+          "startWeightNote": "Test",
+          "unit": "reps",
+          "note": "Uten ankelmansjett: hip abduction-maskin, 3 × 12–20"
         },
         {
           "exerciseId": "tahev_staende",
+          "sets": 3,
+          "repMin": 10,
+          "repMax": 15,
+          "rir": "1",
+          "restSec": 60,
+          "startWeightNote": "Test",
+          "unit": "reps"
+        },
+        {
+          "exerciseId": "cable_crunch",
           "sets": 3,
           "repMin": 10,
           "repMax": 15,
