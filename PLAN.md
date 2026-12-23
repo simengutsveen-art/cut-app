@@ -166,6 +166,21 @@ Etter hver milepæl: `npm run check` (typecheck → lint → test → build → 
 - **Bevegelse:** trinnvis inntoning ved fanebytte er fjernet. Trykkfeedback, ringer som tegnes og ark
   som glir opp er beholdt.
 
+## Cockpit (23.12.2026)
+
+- **Uttrykk:** erstatter «Rolig mørk». Frostede kort over en fjord, tynne tall (Manrope), hvitt som
+  hovedfarge og oransje (`--c-glow`) for «nå»: dagens dato, dagens søyle og økt som pågår. Teal, gul
+  og rosa er status. Lyst tema har samme oppsett med lyse kort og mørke toner.
+- **Ikonstripe til venstre** (`TabBar.tsx`) i stedet for fanelinje nederst. Innholdet blir 295 px
+  bredt på en 375 px skjerm, så Kg og Reps står under hverandre i økta. `e2e/layout.spec.ts` sjekker
+  at tall får plass i feltene.
+- **I dag:** en setning i to toner øverst (`src/lib/todayLine.ts`), og kort for planen, ukas sett,
+  økta, mat, vekt, skritt og core (`src/components/TodayTiles.tsx`).
+- **Fjorden** er tegnet (`scripts/draw-background.mjs`, `npm run images:background`), så den trenger
+  ingen lisens. Bildet og skriften ligger i appen og virker uten nett.
+- **Flatene er halvgjennomsiktige.** Bruk `--c-solid` der noe må dekke det som er bak (ark, varsler,
+  pausetimer og kanter rundt miniatyrbilder).
+
 ## TODO
 
 - **Krydder, hvitløk, chili, karri og buljongterning** står i oppskriftsstegene, men finnes ikke som

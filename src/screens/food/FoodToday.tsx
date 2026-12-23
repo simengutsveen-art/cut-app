@@ -154,7 +154,7 @@ const RING_TONE: Record<IntakeStatus, 'accent' | 'good' | 'warn' | 'bad'> = {
   remaining: 'accent',
 };
 
-export function DaySummary({ day, compact }: { day: DayPlan; compact?: boolean }) {
+function DaySummary({ day }: { day: DayPlan }) {
   const { settings } = useAppData();
   const target = settings.currentKcalTarget;
   const [pMin, pMax] = settings.proteinTargetG;
@@ -185,13 +185,13 @@ export function DaySummary({ day, compact }: { day: DayPlan; compact?: boolean }
     {
       label: 'Karbo',
       value: `${formatNumber(eaten.carbs, 1)} g`,
-      hint: compact ? null : `mål ${settings.carbTargetG.join('–')}`,
+      hint: `mål ${settings.carbTargetG.join('–')}`,
       testId: 'day-carbs',
     },
     {
       label: 'Fett',
       value: `${formatNumber(eaten.fat, 1)} g`,
-      hint: compact ? null : `mål ${settings.fatTargetG.join('–')}`,
+      hint: `mål ${settings.fatTargetG.join('–')}`,
       testId: 'day-fat',
     },
     { label: 'Dagens pris', value: fmtNok(day.totals.priceNok), hint: null, testId: 'day-price' },
@@ -209,7 +209,7 @@ export function DaySummary({ day, compact }: { day: DayPlan; compact?: boolean }
               size={118}
               stroke={11}
             >
-              <span className="num text-[24px] leading-none font-bold">{r.main}</span>
+              <span className="num text-[24px] leading-none font-light">{r.main}</span>
               <span className="mt-1 text-[11px] font-medium text-muted">{r.unit}</span>
             </Ring>
             <p className="mt-2 text-[13px] text-muted">{r.target}</p>

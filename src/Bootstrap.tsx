@@ -22,7 +22,7 @@ export function Bootstrap() {
   if (state.status === 'error') {
     return (
       <div className="safe-top mx-auto max-w-xl p-4">
-        <h1 className="mt-6 text-2xl font-bold">Appen kunne ikke starte</h1>
+        <h1 className="mt-6 text-2xl font-medium">Appen kunne ikke starte</h1>
         <p className="mt-2 text-muted">Sjekk seed-data.json (eller databasen). Feilmelding:</p>
         <pre className="mt-3 overflow-x-auto rounded-xl bg-surface p-3 text-sm whitespace-pre-wrap">
           {state.message}

@@ -43,7 +43,7 @@ test('offline: alle faner og øvelsesbilder fungerer etter første lasting', asy
     await page.getByRole('navigation', { name: 'Hovedmeny' }).waitFor();
     await page.getByRole('button', { name: 'Start nå' }).click();
     await page.getByRole('button', { name: 'Ja, start planen' }).click();
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Uke 1 av 12 · Oppstart');
+    await expect(page.getByTestId('plan-status')).toHaveText('Uke 1 av 12 · Oppstart');
 
     // Vent til service workeren er installert (precache ferdig) og styrer siden.
     await page.evaluate(() => navigator.serviceWorker.ready.then(() => undefined));
@@ -64,14 +64,14 @@ test('offline: alle faner og øvelsesbilder fungerer etter første lasting', asy
 
     await page.reload();
     const nav = page.getByRole('navigation', { name: 'Hovedmeny' });
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Uke 1 av 12 · Oppstart');
+    await expect(page.getByTestId('plan-status')).toHaveText('Uke 1 av 12 · Oppstart');
 
     for (const [tab, heading] of [
       ['Trening', 'Trening'],
       ['Mat', 'Mat'],
       ['Fremgang', 'Fremgang'],
       ['Mer', 'Mer'],
-      ['I dag', 'Uke 1 av 12'],
+      ['I dag', 'Push venter'],
     ] as const) {
       await nav.getByRole('link', { name: tab }).click();
       await expect(page.getByRole('heading', { level: 1 }).first()).toContainText(heading);

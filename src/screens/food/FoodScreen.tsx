@@ -19,7 +19,7 @@ function FoodLayout({ children }: { children: ReactNode }) {
   return (
     <Page>
       <PageHeader title="Mat" />
-      <nav aria-label="Mat" className="mb-4 grid grid-cols-4 gap-1 rounded-xl bg-surface-2 p-1">
+      <nav aria-label="Mat" className="mb-4 grid grid-cols-4 surface rounded-full p-1">
         {tabs.map((t) => (
           <NavLink
             key={t.to}
@@ -27,8 +27,8 @@ function FoodLayout({ children }: { children: ReactNode }) {
             end={t.end}
             className={({ isActive }) =>
               cx(
-                'flex min-h-11 items-center justify-center rounded-lg px-1 text-center text-[13px] leading-tight font-semibold',
-                isActive ? 'bg-surface text-fg shadow-sm' : 'text-muted',
+                'flex min-h-11 items-center justify-center rounded-full text-center text-[12px] leading-tight font-semibold',
+                isActive ? 'bg-accent text-on-accent' : 'text-muted',
               )
             }
           >

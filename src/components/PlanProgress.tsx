@@ -50,16 +50,16 @@ export function PlanHero({ today }: { today: string }) {
           size={88}
           stroke={9}
         >
-          <span className="num text-[22px] leading-none font-bold">{percent} %</span>
+          <span className="num text-[22px] leading-none font-light">{percent} %</span>
         </Ring>
         <div className="min-w-0 flex-1">
           {phase && <p className="eyebrow mb-1 text-accent">{phase.name}</p>}
           {progress.finished ? (
-            <p className="text-[22px] leading-tight font-bold tracking-[-0.02em]">
+            <p className="text-[22px] leading-tight font-medium tracking-[-0.03em]">
               Planen er ferdig
             </p>
           ) : (
-            <p className="num text-[26px] leading-tight font-bold">
+            <p className="num text-[26px] leading-tight font-light">
               Dag {progress.dayNumber}{' '}
               <span className="text-[17px] font-semibold text-muted">av {progress.totalDays}</span>
             </p>

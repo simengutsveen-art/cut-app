@@ -46,7 +46,7 @@ test('avslutt planen fra kalenderen, og start på nytt', async ({ page }) => {
 
   await page.getByRole('button', { name: 'Avslutt planen' }).click();
   await sheet.getByRole('button', { name: 'Avslutt planen' }).click();
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Klar til start');
+  await expect(page.getByTestId('plan-status')).toHaveText('Klar til start');
   await expect(page.getByRole('region', { name: 'Start planen' })).toBeVisible();
 
   // Innstillinger viser ikke «Avslutt planen» når planen ikke er startet.

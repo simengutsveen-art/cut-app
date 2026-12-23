@@ -16,7 +16,7 @@ import { persist } from '../lib/saveErrors';
 const REST_DONE_VISIBLE_MS = 60_000;
 
 /**
- * Fast felt over fanelinja: pausetimer når den går, ellers «Økt pågår».
+ * Fast felt nederst, til høyre for ikonstripa: pausetimer når den går, ellers «Økt pågår».
  * Timeren bruker tidsstempler, så den viser riktig tid etter at skjermen har vært låst.
  */
 export function WorkoutDock({ onVisibleChange }: { onVisibleChange?: (visible: boolean) => void }) {
@@ -33,7 +33,7 @@ export function WorkoutDock({ onVisibleChange }: { onVisibleChange?: (visible: b
   // En ferdig pause vises i ett minutt. Etterpå vises «Økt pågår» igjen.
   const showTimer = !!active.rest && now < active.rest.endsAt + REST_DONE_VISIBLE_MS;
   return (
-    <div className="bottom-tabbar fixed inset-x-0 z-30 px-3 pb-2">
+    <div className="bottom-dock left-rail fixed right-3 z-30">
       <div className="mx-auto max-w-xl">
         {showTimer ? (
           <RestTimer log={active} />
@@ -54,7 +54,7 @@ function ActiveWorkoutPill({ log }: { log: WorkoutLog }) {
       to={`/trening/okt/${log.id}`}
       className="glass pressable flex min-h-13 items-center gap-3 rounded-2xl px-4 py-2.5"
     >
-      <span className="h-2.5 w-2.5 rounded-full bg-accent" aria-hidden="true" />
+      <span className="h-2.5 w-2.5 rounded-full bg-glow" aria-hidden="true" />
       <span className="flex-1 font-semibold">
         {name} pågår · {done} sett
       </span>
@@ -102,7 +102,7 @@ function RestTimer({ log }: { log: WorkoutLog }) {
       <div
         className={cx(
           'absolute inset-y-0 left-0 opacity-20 transition-[width] duration-300 ease-linear',
-          finished ? 'bg-good' : 'bg-accent',
+          finished ? 'bg-good' : 'bg-glow',
         )}
         style={{ width: `${Math.min(100, Math.max(0, progress * 100))}%` }}
         aria-hidden="true"
@@ -111,14 +111,14 @@ function RestTimer({ log }: { log: WorkoutLog }) {
         <IconTimer className={finished ? 'text-good' : 'text-accent'} />
         <div className="min-w-0 flex-1">
           <div className="text-xs text-muted">{finished ? 'Pausen er over' : 'Pause'}</div>
-          <div className="tabular text-3xl leading-none font-bold">
+          <div className="tabular text-2xl leading-none font-light">
             {finished ? 'Kjør!' : formatDuration(Math.ceil(remainingSec))}
           </div>
         </div>
         {!finished && (
           <button
             type="button"
-            className="pressable min-h-12 rounded-2xl bg-surface-2/80 px-3.5 font-semibold"
+            className="pressable min-h-12 rounded-full bg-surface-2 px-3 text-[14px] font-semibold"
             onClick={() => persist(extendRest(db, log.id, 30))}
           >
             +30 s
@@ -126,7 +126,7 @@ function RestTimer({ log }: { log: WorkoutLog }) {
         )}
         <button
           type="button"
-          className="pressable min-h-12 rounded-2xl bg-surface-2/80 px-3.5 font-semibold"
+          className="pressable min-h-12 rounded-full bg-surface-2 px-3 text-[14px] font-semibold"
           onClick={() => persist(setRest(db, log.id, null))}
         >
           {finished ? 'Lukk' : 'Hopp over'}

@@ -73,7 +73,7 @@ export function CalendarScreen() {
 
       <Card>
         <div className="flex items-end justify-between gap-3">
-          <p className="num text-[30px] leading-none font-bold tracking-[-0.02em]">
+          <p className="num text-[30px] leading-none font-light tracking-[-0.03em]">
             {progress.finished ? 'Ferdig' : `Dag ${progress.dayNumber}`}
             {!progress.finished && (
               <span className="text-[17px] font-semibold text-muted"> av {progress.totalDays}</span>
@@ -93,7 +93,7 @@ export function CalendarScreen() {
           aria-valuenow={progress.dayNumber}
         >
           <div
-            className="h-full rounded-full bg-accent transition-[width] duration-500"
+            className="h-full rounded-full bg-glow transition-[width] duration-500"
             style={{ width: `${progress.fraction * 100}%` }}
           />
         </div>

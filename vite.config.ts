@@ -26,8 +26,8 @@ export default defineConfig({
         scope: base,
         display: 'standalone',
         orientation: 'portrait',
-        background_color: '#111113',
-        theme_color: '#111113',
+        background_color: '#182126',
+        theme_color: '#182126',
         categories: ['health', 'fitness'],
         icons: [
           { src: 'icons/icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },
@@ -65,7 +65,7 @@ export default defineConfig({
         ],
       },
       workbox: {
-        globPatterns: ['**/*.{js,css,html,svg,png,jpg,webmanifest,ico}'],
+        globPatterns: ['**/*.{js,css,html,svg,png,jpg,woff2,webmanifest,ico}'],
         // Skjermbildene brukes bare av installeringsvinduet, ikke i appen.
         globIgnores: ['screenshots/**'],
         maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,

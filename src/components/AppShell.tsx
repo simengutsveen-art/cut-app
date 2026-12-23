@@ -14,8 +14,8 @@ export function AppShell() {
     return <Navigate to="/oppsett" replace />;
   }
   return (
-    <div className="safe-top min-h-dvh">
-      <main className={dockVisible ? 'pb-tabbar-timer' : 'pb-tabbar'}>
+    <div className="safe-top with-rail min-h-dvh">
+      <main className={dockVisible ? 'pb-shell-dock' : 'pb-shell'}>
         <Outlet />
       </main>
       <WorkoutDock onVisibleChange={setDockVisible} />

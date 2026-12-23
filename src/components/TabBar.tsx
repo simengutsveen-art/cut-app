@@ -10,32 +10,29 @@ const tabs = [
   { to: '/mer', label: 'Mer', Icon: IconMore, end: false },
 ];
 
-/** Fanelinje langs bunnen. Aktiv fane får aksentfarge. */
+/** Ikonstripa til venstre. Aktiv fane er en hvit sirkel, og «Mer» ligger nederst. */
 export function TabBar() {
   return (
     <nav
       aria-label="Hovedmeny"
-      className="safe-bottom fixed inset-x-0 bottom-0 z-40 border-t border-[var(--c-hairline)] bg-bg"
+      className="surface fixed top-[calc(env(safe-area-inset-top)+12px)] bottom-[calc(var(--bottom-space)+12px)] left-[var(--rail-left)] z-40 w-[var(--rail-w)] rounded-[26px] p-1"
     >
-      <ul className="mx-auto flex h-[var(--tabbar-h)] max-w-xl items-stretch">
+      <ul className="flex h-full flex-col gap-1.5">
         {tabs.map(({ to, label, Icon, end }) => (
-          <li key={to} className="flex flex-1">
+          <li key={to} className="last:mt-auto">
             <NavLink
               to={to}
               end={end}
+              aria-label={label}
+              title={label}
               className={({ isActive }) =>
                 cx(
-                  'flex flex-1 flex-col items-center justify-center gap-0.5 text-[11px] font-medium transition-colors',
-                  isActive ? 'text-accent' : 'text-muted hover:text-fg',
+                  'pressable flex h-11 w-11 items-center justify-center rounded-full',
+                  isActive ? 'bg-accent text-on-accent' : 'text-fg hover:bg-surface-2',
                 )
               }
             >
-              {({ isActive }) => (
-                <>
-                  <Icon size={24} strokeWidth={isActive ? 2.1 : 1.8} />
-                  <span>{label}</span>
-                </>
-              )}
+              <Icon size={22} strokeWidth={1.8} />
             </NavLink>
           </li>
         ))}

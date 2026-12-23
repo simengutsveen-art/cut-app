@@ -73,7 +73,7 @@ export function ExerciseCard({
           <span
             aria-hidden="true"
             className={cx(
-              'num absolute -right-1.5 -bottom-1.5 flex h-6 min-w-6 items-center justify-center rounded-full px-1 text-[11px] font-bold ring-[3px] ring-[var(--c-surface)]',
+              'num absolute -right-1.5 -bottom-1.5 flex h-6 min-w-6 items-center justify-center rounded-full px-1 text-[11px] font-bold ring-[3px] ring-solid',
               allDone ? 'bg-good text-on-status' : 'bg-surface-3 text-fg',
             )}
           >
@@ -397,7 +397,7 @@ function SetEditor({
           </IconButton>
         )}
       </div>
-      <div className="grid grid-cols-2 gap-2">
+      <div className="grid gap-2">
         <Stepper
           label={kgLabel}
           value={set.kg}

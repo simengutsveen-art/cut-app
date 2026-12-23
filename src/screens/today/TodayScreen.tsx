@@ -5,10 +5,10 @@ import { BackAlertCard } from '../../components/BackAlertCard';
 import { InstallBanner } from '../../components/InstallBanner';
 import { PainPicker } from '../../components/PainPicker';
 import { StartPlanButton } from '../../components/PlanControls';
-import { PlanHero } from '../../components/PlanProgress';
 import { SessionCard } from '../../components/SessionCard';
 import { StopWorkoutButton } from '../../components/StopWorkout';
 import { Ring } from '../../components/Ring';
+import { MacroSummary, PlanTile, Sparkline, TileHead, WeekTile } from '../../components/TodayTiles';
 import {
   IconCamera,
   IconCheck,
@@ -20,16 +20,7 @@ import {
   IconSteps,
   IconWarning,
 } from '../../components/icons';
-import {
-  Button,
-  Card,
-  Checkbox,
-  NumberField,
-  Page,
-  PageHeader,
-  SectionTitle,
-  TextArea,
-} from '../../components/ui';
+import { Button, Card, Checkbox, NumberField, Page, TextArea } from '../../components/ui';
 import { patchDayLog, setEaten } from '../../data/dayLogs';
 import { isNewerSeed } from '../../data/seedSync';
 import { startWorkout } from '../../data/workouts';
@@ -53,11 +44,12 @@ import {
 import { formatNumber } from '../../lib/format';
 import { capitalize } from '../../lib/labels';
 import { prepEventOnDate } from '../../lib/mealPrep';
+import { planProgress } from '../../lib/calendar';
 import { backAlert } from '../../lib/pain';
 import { dayPlanFor, phaseForWeek } from '../../lib/prescription';
 import { stepGoal } from '../../lib/progress';
+import { todayLine } from '../../lib/todayLine';
 import { useAppData } from '../../state/appData';
-import { DaySummary } from '../food/FoodToday';
 import { EatenChips } from '../food/MealBits';
 import { persist } from '../../lib/saveErrors';
 
@@ -87,6 +79,15 @@ export function TodayScreen() {
         .reverse()
         .filter((l) => typeof l.weightKg === 'number')
         .first(),
+    [today],
+  );
+  const recentWeights = useLiveQuery(
+    () =>
+      db.dayLogs
+        .where('date')
+        .between(addDaysISO(today, -20), today, true, true)
+        .filter((l) => typeof l.weightKg === 'number')
+        .toArray(),
     [today],
   );
   const firstLog = useLiveQuery(() => db.dayLogs.orderBy('date').first(), []);
@@ -126,7 +127,7 @@ export function TodayScreen() {
   const backupDue = !!backupFrom && daysBetween(backupFrom, today) > BACKUP_REMINDER_DAYS;
   const seedUpdate = isNewerSeed(app.seed.seedVersion, app.installedSeedVersion);
 
-  const title =
+  const planLabel =
     status.kind === 'active' && phase
       ? `${planStatusLabel(status, settings.weeks)} · ${phase.name}`
       : planStatusLabel(status, settings.weeks);
@@ -143,9 +144,35 @@ export function TodayScreen() {
       ? day.log.weightKg - lastWeight.weightKg
       : null;
 
+  const activeSession = activeWorkout ? sessionsById.get(activeWorkout.sessionId) : undefined;
+  const line = todayLine({
+    status: status.kind,
+    weeks: settings.weeks,
+    daysLeft: planProgress(settings.startDate, settings.weeks, today, !!settings.planStarted)
+      .daysLeft,
+    sessionName: (activeSession ?? session)?.name ?? null,
+    sessionState: activeSession ? 'active' : sessionDone ? 'done' : 'planned',
+    protein: day.eaten.protein,
+    proteinMin: settings.proteinTargetG[0],
+  });
+
   return (
     <Page>
-      <PageHeader eyebrow={capitalize(formatWeekdayLong(today))} title={title} />
+      <header className="pt-5 pb-4">
+        <p className="flex flex-wrap gap-x-2 text-[13px] text-fg">
+          <span>{capitalize(formatWeekdayLong(today))}</span>
+          <span className="text-muted" data-testid="plan-status">
+            {planLabel}
+          </span>
+        </p>
+        <h1 className="mt-1 text-[27px] leading-[1.14] font-medium tracking-[-0.035em]">
+          {line.map((part) => (
+            <span key={part.strong} className="block">
+              {part.strong} <span className="text-muted">{part.soft}</span>
+            </span>
+          ))}
+        </h1>
+      </header>
       <InstallBanner />
 
       {(seedUpdate || backupDue) && (
@@ -178,7 +205,7 @@ export function TodayScreen() {
               <span className="text-[10px] font-semibold text-muted">dager</span>
             </Ring>
             <div className="min-w-0 flex-1">
-              <h2 className="text-[22px] leading-tight font-bold tracking-[-0.02em]">
+              <h2 className="text-[22px] leading-tight font-medium tracking-[-0.03em]">
                 {plannedStart
                   ? `Planen starter ${formatWeekdayLong(plannedStart)}`
                   : 'Klar til å starte?'}
@@ -204,195 +231,174 @@ export function TodayScreen() {
           </p>
         </Card>
       ) : (
-        <PlanHero today={today} />
+        <div className="grid grid-cols-2 gap-2">
+          <PlanTile today={today} />
+          <WeekTile today={today} />
+        </div>
       )}
 
       {backCare && alert.show && (
-        <div className="mt-4">
+        <div className="mt-2">
           <BackAlertCard reason={alert.reason} />
         </div>
       )}
 
-      <SectionTitle>Logg i dag</SectionTitle>
-      <div className="grid grid-cols-2 gap-3">
-        <MetricTile
-          icon={<IconScale size={18} />}
-          label="Morgenvekt"
-          htmlFor="weight"
-          footer={
-            savedField === 'weight' ? (
-              <SavedTick />
-            ) : (
-              <p className="text-xs text-muted">
-                {lastWeight?.weightKg
-                  ? `Forrige ${formatNumber(lastWeight.weightKg, 1)} kg`
-                  : `Start ${formatNumber(settings.startWeightKg, 1)} kg`}
-                {weightDelta !== null && Math.abs(weightDelta) >= 0.05 && (
-                  <span
-                    className={cx(
-                      'ml-1 font-semibold',
-                      weightDelta < 0 ? 'text-good' : 'text-muted',
-                    )}
-                  >
-                    {weightDelta < 0 ? '↓' : '↑'} {formatNumber(Math.abs(weightDelta), 1)}
-                  </span>
-                )}
-              </p>
-            )
-          }
-        >
-          <NumberField
-            id="weight"
+      <div className="mt-2 flex flex-col gap-2">
+        {activeWorkout ? (
+          <Card>
+            <p className="eyebrow text-glow">Økt pågår</p>
+            <h2 className="mt-1 text-[22px] font-medium tracking-[-0.03em]">
+              {sessionsById.get(activeWorkout.sessionId)?.name}
+            </h2>
+            <div className="mt-4 flex gap-2">
+              <Button
+                className="flex-1"
+                size="lg"
+                onClick={() => navigate(`/trening/okt/${activeWorkout.id}`)}
+              >
+                <IconPlay size={18} /> Fortsett økta
+              </Button>
+              <StopWorkoutButton compact log={activeWorkout} className="px-4" />
+            </div>
+          </Card>
+        ) : session ? (
+          <SessionCard
+            session={session}
+            week={week}
+            done={sessionDone}
+            onStart={async () => {
+              const id = await startWorkout(db, session, today, ctx);
+              navigate(`/trening/okt/${id}`);
+            }}
+          />
+        ) : (
+          <Card>
+            <p className="eyebrow">Hvile</p>
+            <h2 className="mt-1 text-[22px] font-medium tracking-[-0.03em]">Hviledag: lang tur</h2>
+            <p className="mt-1 text-[15px] text-muted">Skrittmål i dag: {formatNumber(goal)}</p>
+          </Card>
+        )}
+
+        <Card>
+          <TileHead title="Mat" to="/mat" />
+          <div className="mt-2.5">
+            <MacroSummary day={day} />
+          </div>
+          <EatenChips
+            eaten={day.log.eaten}
+            onChange={(slot, eaten) => persist(setEaten(db, day.log.date, slot, eaten))}
+          />
+        </Card>
+
+        <div className="grid grid-cols-2 gap-2">
+          <MetricTile
+            icon={<IconScale size={18} />}
             label="Morgenvekt"
-            value={day.log.weightKg}
-            decimals={1}
-            big
-            suffix="kg"
-            placeholder={lastWeight?.weightKg ? formatNumber(lastWeight.weightKg, 1) : '0,0'}
-            min={20}
-            max={400}
-            onCommit={(v) => persist(saveField('weight', { weightKg: v }))}
-          />
-        </MetricTile>
-        <MetricTile
-          icon={<IconSteps size={18} />}
-          label="Skritt"
-          htmlFor="steps"
-          footer={
-            <>
-              <StepsBar steps={day.log.steps ?? 0} goal={goal} />
-              {savedField === 'steps' ? (
-                <SavedTick />
-              ) : (
-                <p className="text-xs text-muted">
-                  Mål {formatNumber(goal)}
-                  {day.log.steps != null && day.log.steps >= goal && (
-                    <span className="ml-1 font-semibold text-good">✓ nådd</span>
-                  )}
-                </p>
-              )}
-            </>
-          }
-        >
-          <NumberField
-            id="steps"
-            label="Skritt"
-            value={day.log.steps}
-            integer
-            big
-            placeholder="0"
-            min={0}
-            max={200000}
-            onCommit={(v) => persist(saveField('steps', { steps: v }))}
-          />
-        </MetricTile>
-      </div>
-
-      <SectionTitle
-        action={
-          <Link to="/trening" className="text-[15px] font-medium text-accent">
-            Trening
-          </Link>
-        }
-      >
-        Dagens økt
-      </SectionTitle>
-      {activeWorkout ? (
-        <Card>
-          <p className="eyebrow text-accent">Økt pågår</p>
-          <h2 className="mt-1 text-[22px] font-bold tracking-[-0.02em]">
-            {sessionsById.get(activeWorkout.sessionId)?.name}
-          </h2>
-          <div className="mt-4 flex gap-2">
-            <Button
-              className="flex-1"
-              size="lg"
-              onClick={() => navigate(`/trening/okt/${activeWorkout.id}`)}
-            >
-              <IconPlay size={18} /> Fortsett økta
-            </Button>
-            <StopWorkoutButton compact log={activeWorkout} className="min-h-14 rounded-2xl px-4" />
-          </div>
-        </Card>
-      ) : session ? (
-        <SessionCard
-          session={session}
-          week={week}
-          done={sessionDone}
-          onStart={async () => {
-            const id = await startWorkout(db, session, today, ctx);
-            navigate(`/trening/okt/${id}`);
-          }}
-        />
-      ) : (
-        <Card>
-          <p className="eyebrow">Hvile</p>
-          <h2 className="mt-1 text-[22px] font-bold tracking-[-0.02em]">Hviledag: lang tur</h2>
-          <p className="mt-1 text-[15px] text-muted">Skrittmål i dag: {formatNumber(goal)}</p>
-        </Card>
-      )}
-
-      {(prep || isSunday) && (
-        <>
-          <SectionTitle>Påminnelser</SectionTitle>
-          <div className="flex flex-col gap-2.5">
-            {prep && (
-              <ReminderLink
-                to="/mat/prep"
-                icon={<IconFood size={20} />}
-                title="Meal prep i dag"
-                text={`${prep.meals.lunsj} ${mealsById.get(prep.meals.lunsj)?.name ?? ''} og ${prep.meals.middag} ${mealsById.get(prep.meals.middag)?.name ?? ''}`}
-                done={!!day.log.prepDone}
-              />
-            )}
-            {isSunday && (
-              <ReminderLink
-                to="/fremgang"
-                icon={<IconCamera size={20} />}
-                title="Søndag: mål livvidden og ta bilder"
-                text="Og ta ukessjekken under Fremgang."
-              />
-            )}
-          </div>
-        </>
-      )}
-
-      <SectionTitle
-        action={
-          <Link to="/mat" className="text-[15px] font-medium text-accent">
-            Dagens mat
-          </Link>
-        }
-      >
-        Mat
-      </SectionTitle>
-      <DaySummary day={day} compact />
-      <EatenChips
-        eaten={day.log.eaten}
-        onChange={(slot, eaten) => persist(setEaten(db, day.log.date, slot, eaten))}
-      />
-
-      {backCare && (
-        <>
-          <SectionTitle
-            action={
-              <Link to="/mer/core" className="text-[15px] font-medium text-accent">
-                Rutinen
-              </Link>
+            htmlFor="weight"
+            footer={
+              <>
+                <Sparkline values={(recentWeights ?? []).map((l) => l.weightKg!)} />
+                {savedField === 'weight' ? (
+                  <SavedTick />
+                ) : (
+                  <p className="text-xs text-muted">
+                    {lastWeight?.weightKg
+                      ? `Forrige ${formatNumber(lastWeight.weightKg, 1)} kg`
+                      : `Start ${formatNumber(settings.startWeightKg, 1)} kg`}
+                    {weightDelta !== null && Math.abs(weightDelta) >= 0.05 && (
+                      <span
+                        className={cx(
+                          'ml-1 font-semibold',
+                          weightDelta < 0 ? 'text-good' : 'text-muted',
+                        )}
+                      >
+                        {weightDelta < 0 ? '↓' : '↑'} {formatNumber(Math.abs(weightDelta), 1)}
+                      </span>
+                    )}
+                  </p>
+                )}
+              </>
             }
           >
-            Core og rygg
-          </SectionTitle>
-          <Card>
-            <Checkbox
-              checked={coreDone}
-              onChange={(v) => {
-                setCoreDone(v);
-                persist(patchDayLog(db, today, { coreDone: v }));
-              }}
-              label="Core-rutinen er gjort"
-              description={plan.coreRoutine.when}
+            <NumberField
+              id="weight"
+              label="Morgenvekt"
+              value={day.log.weightKg}
+              decimals={1}
+              big
+              suffix="kg"
+              placeholder={lastWeight?.weightKg ? formatNumber(lastWeight.weightKg, 1) : '0,0'}
+              min={20}
+              max={400}
+              onCommit={(v) => persist(saveField('weight', { weightKg: v }))}
             />
+          </MetricTile>
+          <MetricTile
+            icon={<IconSteps size={18} />}
+            label="Skritt"
+            htmlFor="steps"
+            footer={
+              <>
+                <StepsBar steps={day.log.steps ?? 0} goal={goal} />
+                {savedField === 'steps' ? (
+                  <SavedTick />
+                ) : (
+                  <p className="text-xs text-muted">
+                    Mål {formatNumber(goal)}
+                    {day.log.steps != null && day.log.steps >= goal && (
+                      <span className="ml-1 font-semibold text-good">✓ nådd</span>
+                    )}
+                  </p>
+                )}
+              </>
+            }
+          >
+            <NumberField
+              id="steps"
+              label="Skritt"
+              value={day.log.steps}
+              integer
+              big
+              placeholder="0"
+              min={0}
+              max={200000}
+              onCommit={(v) => persist(saveField('steps', { steps: v }))}
+            />
+          </MetricTile>
+        </div>
+
+        {prep && (
+          <ReminderLink
+            to="/mat/prep"
+            icon={<IconFood size={20} />}
+            title="Meal prep i dag"
+            text={`${prep.meals.lunsj} ${mealsById.get(prep.meals.lunsj)?.name ?? ''} og ${prep.meals.middag} ${mealsById.get(prep.meals.middag)?.name ?? ''}`}
+            done={!!day.log.prepDone}
+          />
+        )}
+        {isSunday && (
+          <ReminderLink
+            to="/fremgang"
+            icon={<IconCamera size={20} />}
+            title="Søndag: mål livvidden og ta bilder"
+            text="Og ta ukessjekken under Fremgang."
+          />
+        )}
+
+        {backCare && (
+          <Card>
+            <TileHead title="Core og rygg" to="/mer/core" />
+            <div className="mt-2">
+              <Checkbox
+                checked={coreDone}
+                onChange={(v) => {
+                  setCoreDone(v);
+                  persist(patchDayLog(db, today, { coreDone: v }));
+                }}
+                label="Core-rutinen er gjort"
+                description={plan.coreRoutine.when}
+              />
+            </div>
             <div className="mt-4 border-t border-[var(--c-hairline)] pt-4">
               <PainPicker
                 value={pain}
@@ -404,15 +410,19 @@ export function TodayScreen() {
               />
             </div>
           </Card>
-        </>
-      )}
+        )}
 
-      <SectionTitle>Notat</SectionTitle>
-      <DayNote
-        key={today}
-        value={day.log.note ?? ''}
-        onSave={(note) => persist(patchDayLog(db, today, { note }))}
-      />
+        <Card>
+          <TileHead title="Notat" />
+          <div className="mt-2">
+            <DayNote
+              key={today}
+              value={day.log.note ?? ''}
+              onSave={(note) => persist(patchDayLog(db, today, { note }))}
+            />
+          </div>
+        </Card>
+      </div>
     </Page>
   );
 }
@@ -431,12 +441,9 @@ function MetricTile({
   footer: ReactNode;
 }) {
   return (
-    <div className="surface flex min-w-0 flex-col gap-2 rounded-2xl p-3">
-      <label
-        htmlFor={htmlFor}
-        className="flex items-center gap-1.5 text-[13px] font-semibold text-muted"
-      >
-        <span className="text-accent">{icon}</span>
+    <div className="surface flex min-w-0 flex-col gap-2 rounded-[18px] p-3">
+      <label htmlFor={htmlFor} className="flex items-center gap-1.5 text-[14px] font-medium">
+        <span className="text-muted">{icon}</span>
         {label}
       </label>
       {children}

@@ -264,7 +264,7 @@ function Stat({ label, value, hint }: { label: string; value: string; hint: stri
   return (
     <div className="surface rounded-2xl p-3.5">
       <dt className="text-[13px] font-medium text-muted">{label}</dt>
-      <dd className="num mt-1 text-[26px] leading-none font-bold">{value}</dd>
+      <dd className="num mt-1 text-[26px] leading-none font-light">{value}</dd>
       <dd className="mt-1.5 text-[12px] text-muted">{hint}</dd>
     </div>
   );

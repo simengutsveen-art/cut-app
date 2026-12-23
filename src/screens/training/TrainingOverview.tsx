@@ -93,8 +93,8 @@ export function TrainingOverview() {
 
       {active ? (
         <Card>
-          <p className="eyebrow text-accent">Økt pågår</p>
-          <h2 className="mt-1 text-[24px] font-bold tracking-[-0.025em]">
+          <p className="eyebrow text-glow">Økt pågår</p>
+          <h2 className="mt-1 text-[24px] font-medium tracking-[-0.03em]">
             {sessionsById.get(active.sessionId)?.name}
           </h2>
           <div className="mt-4 flex gap-2">
@@ -118,7 +118,7 @@ export function TrainingOverview() {
       ) : (
         <Card>
           <p className="eyebrow">I dag</p>
-          <h2 className="mt-1 text-[24px] font-bold tracking-[-0.025em]">Hviledag: lang tur</h2>
+          <h2 className="mt-1 text-[24px] font-medium tracking-[-0.03em]">Hviledag: lang tur</h2>
           <p className="mt-1 text-[15px] text-muted">Restitusjon er en del av planen.</p>
         </Card>
       )}
@@ -231,7 +231,7 @@ export function TrainingOverview() {
                       key={e.id}
                       subject={e}
                       size={40}
-                      className="ring-[3px] ring-[var(--c-surface)]"
+                      className="ring-[3px] ring-solid"
                     />
                   ))}
               </div>

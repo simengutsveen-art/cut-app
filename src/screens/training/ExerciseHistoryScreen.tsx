@@ -59,7 +59,7 @@ export function ExerciseHistoryScreen() {
             <IconTrophy className="text-good" />
             <div>
               <div className="text-sm text-muted">Beste e1RM (PR)</div>
-              <div className="tabular text-2xl font-bold">{formatNumber(pr.bestE1rm, 1)} kg</div>
+              <div className="tabular text-2xl font-light">{formatNumber(pr.bestE1rm, 1)} kg</div>
               <div className="text-sm text-muted">
                 {formatDate(pr.date)} ·{' '}
                 {pr.heaviest ? `${formatNumber(pr.heaviest.kg, 2)} × ${pr.heaviest.reps}` : ''}
@@ -95,7 +95,7 @@ export function ExerciseHistoryScreen() {
                 />
                 <Tooltip
                   contentStyle={{
-                    background: 'var(--c-surface)',
+                    background: 'var(--c-solid)',
                     border: '1px solid var(--c-line)',
                     borderRadius: 12,
                   }}

@@ -162,7 +162,7 @@ export function ShoppingScreen() {
       <Card className="mt-6">
         <div className="flex items-baseline justify-between">
           <span className="font-semibold">Sum å kjøpe</span>
-          <span className="tabular text-2xl font-bold" data-testid="shopping-total">
+          <span className="tabular text-2xl font-light" data-testid="shopping-total">
             {fmtNok(list.totalNok)}
           </span>
         </div>

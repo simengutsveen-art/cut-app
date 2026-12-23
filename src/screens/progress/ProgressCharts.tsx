@@ -19,7 +19,7 @@ import { formatNumber } from '../../lib/format';
 
 const axisTick = { fill: 'var(--c-muted)', fontSize: 12 };
 const tooltipStyle = {
-  background: 'var(--c-surface)',
+  background: 'var(--c-solid)',
   border: '1px solid var(--c-line)',
   borderRadius: 12,
   color: 'var(--c-fg)',
@@ -134,7 +134,7 @@ export function WeightChart({
             name="Ukesnitt"
             stroke="var(--c-series-1)"
             strokeWidth={2}
-            dot={{ r: 4, fill: 'var(--c-series-1)', stroke: 'var(--c-surface)', strokeWidth: 2 }}
+            dot={{ r: 4, fill: 'var(--c-series-1)', stroke: 'var(--c-solid)', strokeWidth: 2 }}
             isAnimationActive={false}
           />
           <Line
@@ -204,7 +204,7 @@ export function WaistChart({
             name="Livvidde"
             stroke="var(--c-series-1)"
             strokeWidth={2}
-            dot={{ r: 4, fill: 'var(--c-series-1)', stroke: 'var(--c-surface)', strokeWidth: 2 }}
+            dot={{ r: 4, fill: 'var(--c-series-1)', stroke: 'var(--c-solid)', strokeWidth: 2 }}
             isAnimationActive={false}
           />
         </LineChart>

@@ -90,14 +90,14 @@ test('oppsett for en ny bruker: egne mål, 16 uker, tre treningsdager og egne ø
   await page.getByRole('button', { name: 'Fullfør oppsettet' }).click();
 
   // I dag: planen venter på «Start nå», uten core og rygg
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Klar til start');
+  await expect(page.getByTestId('plan-status')).toHaveText('Klar til start');
   await expect(page.getByRole('region', { name: 'Start planen' })).toContainText(
     'varer planen i 16 uker',
   );
   await expect(page.getByRole('heading', { name: 'Core og rygg' })).toHaveCount(0);
   await page.getByRole('button', { name: 'Start nå' }).click();
   await page.getByRole('button', { name: 'Ja, start planen' }).click();
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Uke 1 av 16 · Oppstart');
+  await expect(page.getByTestId('plan-status')).toHaveText('Uke 1 av 16 · Oppstart');
   await expect(page.getByRole('heading', { name: 'Push', exact: true })).toBeVisible();
 
   // Kalenderen har 16 uker med tre bygg-faser

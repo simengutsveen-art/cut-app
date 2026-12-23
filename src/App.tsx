@@ -19,7 +19,7 @@ const MoreScreen = lazy(() =>
 );
 
 const router = createHashRouter([
-  // Oppsettet for en ny bruker vises uten fanelinje.
+  // Oppsettet for en ny bruker vises uten ikonstripe.
   { path: '/oppsett', element: <SetupScreen /> },
   {
     element: <AppShell />,

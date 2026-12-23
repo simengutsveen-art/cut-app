@@ -20,9 +20,11 @@
     "check": "npm run typecheck && npm run lint && npm run test && npm run build && npm run e2e",
     "images": "node scripts/fetch-images.mjs",
     "images:draw": "node scripts/draw-exercises.mjs",
+    "images:background": "node scripts/draw-background.mjs",
     "icons": "node scripts/generate-icons.mjs"
   },
   "dependencies": {
+    "@fontsource-variable/manrope": "5.3.2",
     "date-fns": "4.4.0",
     "dexie": "4.4.6",
     "dexie-react-hooks": "4.4.0",

@@ -157,7 +157,7 @@ function ActiveWorkout({ log }: { log: WorkoutLog }) {
         </div>
         <div className="mt-2.5 h-2 overflow-hidden rounded-full bg-surface-3" aria-hidden="true">
           <div
-            className="h-full rounded-full bg-accent transition-[width] duration-500"
+            className="h-full rounded-full bg-glow transition-[width] duration-500"
             style={{ width: `${totalSets ? (totalDone / totalSets) * 100 : 0}%` }}
           />
         </div>

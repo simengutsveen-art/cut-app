@@ -67,7 +67,7 @@ export function Stepper({
             onKeyDown={(e) => {
               if (e.key === 'Enter') (e.target as HTMLInputElement).blur();
             }}
-            className="num h-14 w-full min-w-0 bg-transparent text-center text-[26px] font-bold text-fg focus:outline-none"
+            className="num h-14 w-full min-w-0 bg-transparent text-center text-[26px] font-light text-fg focus:outline-none"
           />
           {unit && (
             <span className="pointer-events-none absolute right-1 bottom-0.5 text-[10px] text-muted">

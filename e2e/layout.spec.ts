@@ -47,6 +47,12 @@ test('ingen horisontal scrolling på 375 px bredde', async ({ page }) => {
           .map((e) => `${e.tagName}.${String(e.className).slice(0, 40)}`),
       };
     });
+    const clipped = await page.evaluate(() =>
+      [...document.querySelectorAll<HTMLInputElement>('main input[type="text"]')]
+        .filter((e) => e.scrollWidth > e.clientWidth + 1)
+        .map((e) => `${e.getAttribute('aria-label') ?? e.id}: ${e.value}`),
+    );
+    expect(clipped, `${route}: tall som ikke får plass i feltet`).toEqual([]);
     expect(offenders, `${route}: elementer utenfor skjermen`).toEqual([]);
     expect(scroll, `${route}: horisontal scrolling`).toBeLessThanOrEqual(width);
   }
@@ -65,4 +71,10 @@ test('trykkflater er minst 44 × 44 px i fanelinja og økta', async ({ page }) =
     expect(box.height).toBeGreaterThanOrEqual(44);
     expect(box.width).toBeGreaterThanOrEqual(44);
   }
+  // Vekter med desimal må vises helt, også med ikonstripa ved siden av.
+  const kg = page.getByRole('textbox', { name: 'Kg', exact: true }).first();
+  await kg.fill('102,5');
+  await kg.blur();
+  await expect(kg).toHaveValue('102,5');
+  expect(await kg.evaluate((e) => e.scrollWidth - e.clientWidth)).toBeLessThanOrEqual(1);
 });

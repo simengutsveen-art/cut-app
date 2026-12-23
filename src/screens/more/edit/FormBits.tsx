@@ -27,7 +27,7 @@ export function NotFound({ back }: { back: string }) {
   );
 }
 
-/** Lagre-knapp som ligger fast over fanelinja, med feil- og lagret-melding. */
+/** Lagre-knapp som ligger fast nederst, med feil- og lagret-melding. */
 export function SaveBar({
   onSave,
   error,
@@ -42,7 +42,7 @@ export function SaveBar({
   label?: string;
 }) {
   return (
-    <div className="sticky-above-tabbar z-10 mt-6 flex flex-col gap-2 bg-bg py-2">
+    <div className="sticky-bottom surface-solid z-10 mt-6 flex flex-col gap-2 rounded-2xl p-2">
       {error && (
         <pre
           className="overflow-x-auto rounded-xl bg-bad/10 p-2 text-sm whitespace-pre-wrap text-bad"

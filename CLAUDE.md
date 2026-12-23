@@ -30,6 +30,7 @@ publiseres ingenting. Appen spør selv om oppdatering når en ny versjon er ute.
 - Komponentfiler eksporterer bare komponenter (react-refresh). Hjelpefunksjoner ligger i `src/lib/`
   eller `src/hooks/`.
 - Tailwind v4 med fargetokens i `src/index.css` (mørkt standard, lyst tema har egne, mørkere toner).
+  Designet heter «Cockpit»: frostede kort, ikonstripe til venstre, `--c-solid` for tette flater. Se `PLAN.md`.
 - All tekst i appen på norsk bokmål: «sitattegn», desimalkomma, mellomrom som tusenskille og før %.
 - Mobil først: trykkflater minst 44 × 44 px, ingen horisontal scrolling på 375 px (testes i
   `e2e/layout.spec.ts`).

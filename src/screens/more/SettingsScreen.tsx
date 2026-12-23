@@ -458,7 +458,7 @@ export function SettingsScreen() {
         />
       </Card>
 
-      <div className="sticky-above-tabbar z-10 mt-6 flex flex-col gap-2 bg-bg py-2">
+      <div className="sticky-bottom surface-solid z-10 mt-6 flex flex-col gap-2 rounded-2xl p-2">
         {error && (
           <p className="text-sm text-bad" role="alert">
             {error}

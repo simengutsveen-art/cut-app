@@ -46,9 +46,9 @@ export function Button({
       type={type}
       className={cx(
         'pressable inline-flex items-center justify-center gap-2 font-semibold disabled:opacity-40',
-        size === 'sm' && 'min-h-11 rounded-xl px-3.5 text-[15px]',
-        size === 'md' && 'min-h-12 rounded-xl px-4 text-base',
-        size === 'lg' && 'min-h-14 rounded-xl px-5 text-[17px]',
+        size === 'sm' && 'min-h-11 rounded-full px-3.5 text-[15px]',
+        size === 'md' && 'min-h-12 rounded-full px-4 text-base',
+        size === 'lg' && 'min-h-13 rounded-full px-5 text-[17px]',
         block && 'w-full',
         buttonVariants[variant],
         className,
@@ -84,7 +84,7 @@ export function IconButton({
 // ---------- Layout ----------
 
 export function Page({ children, className }: { children: ReactNode; className?: string }) {
-  return <div className={cx('relative mx-auto w-full max-w-xl px-4', className)}>{children}</div>;
+  return <div className={cx('page-x relative mx-auto w-full max-w-xl', className)}>{children}</div>;
 }
 
 export function PageHeader({
@@ -116,7 +116,7 @@ export function PageHeader({
       <div className="flex items-end gap-2">
         <div className="min-w-0 flex-1">
           {eyebrow && <p className="eyebrow mb-1">{eyebrow}</p>}
-          <h1 className="text-[28px] leading-tight font-bold tracking-[-0.02em] break-words">
+          <h1 className="text-[28px] leading-tight font-medium tracking-[-0.03em] break-words">
             {title}
           </h1>
           {subtitle && <p className="mt-1.5 text-[15px] text-muted">{subtitle}</p>}
@@ -141,7 +141,10 @@ export function Card({
   tone?: Tone;
 } & Omit<HTMLAttributes<HTMLElement>, 'className' | 'children'>) {
   return (
-    <section className={cx('surface rounded-2xl p-4', tone && `tone-${tone}`, className)} {...rest}>
+    <section
+      className={cx('surface rounded-[18px] p-3.5', tone && `tone-${tone}`, className)}
+      {...rest}
+    >
       {children}
     </section>
   );
@@ -235,7 +238,7 @@ export function Segmented<T extends string>({
   label: string;
 }) {
   return (
-    <div role="tablist" aria-label={label} className="flex gap-1 rounded-xl bg-surface-2 p-1">
+    <div role="tablist" aria-label={label} className="flex gap-1 rounded-full bg-surface-2 p-1">
       {options.map((o) => (
         <button
           key={o.value}
@@ -244,8 +247,8 @@ export function Segmented<T extends string>({
           aria-selected={value === o.value}
           onClick={() => onChange(o.value)}
           className={cx(
-            'min-h-10 flex-1 rounded-lg px-2 text-sm font-medium transition-colors',
-            value === o.value ? 'bg-surface-3 text-fg' : 'text-muted hover:text-fg',
+            'min-h-10 flex-1 rounded-full px-2 text-sm font-medium transition-colors',
+            value === o.value ? 'bg-accent text-on-accent' : 'text-muted hover:text-fg',
           )}
         >
           {o.label}
@@ -399,8 +402,8 @@ export function NumberField({
         className={cx(
           inputClass,
           'num',
-          big && 'min-h-[68px] text-[34px] font-semibold',
-          suffix && 'pr-12',
+          big && 'min-h-14 px-3 text-[26px] font-light',
+          suffix && (big ? 'pr-8' : 'pr-12'),
         )}
       />
       {suffix && (
@@ -479,7 +482,7 @@ export function Sheet({
   }, [open, onClose]);
 
   if (!open) return null;
-  // Portal til <body>, så arket ligger over fanelinja uansett hvor det brukes.
+  // Portal til <body>, så arket ligger over ikonstripa uansett hvor det brukes.
   return createPortal(
     <div className="fixed inset-0 z-50 flex items-end justify-center">
       <div
@@ -493,7 +496,7 @@ export function Sheet({
         aria-modal="true"
         aria-label={typeof title === 'string' ? title : undefined}
         tabIndex={-1}
-        className="animate-sheet safe-bottom surface relative flex max-h-[88dvh] w-full max-w-xl flex-col rounded-t-[20px] focus:outline-none"
+        className="animate-sheet safe-bottom surface-solid relative flex max-h-[88dvh] w-full max-w-xl flex-col rounded-t-[20px] focus:outline-none"
       >
         <div className="mx-auto mt-2 h-1.5 w-10 rounded-full bg-surface-3" aria-hidden="true" />
         <div className="flex items-center gap-2 px-4 pt-1 pb-2">

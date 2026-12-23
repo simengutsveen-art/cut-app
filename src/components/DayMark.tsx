@@ -13,7 +13,7 @@ export interface DayMarkProps {
 
 /**
  * Én dag: ukedag over en sirkel med datoen. Samme tegn overalt:
- * grønn = økt fullført, ring = planlagt økt, blå = i dag, ingen ring = hviledag.
+ * grønn = økt fullført, ring = planlagt økt, oransje = i dag, ingen ring = hviledag.
  */
 export function DayMark({ date, today, planned, done }: DayMarkProps) {
   const isToday = date === today;
@@ -27,8 +27,8 @@ export function DayMark({ date, today, planned, done }: DayMarkProps) {
         className={cx(
           'num flex h-9 w-9 items-center justify-center rounded-full text-[15px] font-semibold',
           done && 'bg-good text-on-status',
-          done && isToday && 'ring-2 ring-accent ring-offset-2 ring-offset-surface',
-          !done && isToday && 'bg-accent text-on-accent',
+          done && isToday && 'ring-2 ring-glow ring-offset-2 ring-offset-solid',
+          !done && isToday && 'bg-glow text-on-glow',
           !done && !isToday && planned && !past && 'text-fg ring-[1.5px] ring-muted ring-inset',
           !done &&
             !isToday &&
@@ -60,7 +60,7 @@ export function DayMarkLegend({ className }: { className?: string }) {
         Planlagt økt
       </li>
       <li className="flex items-center gap-1.5">
-        <span className={cx(dot, 'bg-accent')} aria-hidden="true" /> I dag
+        <span className={cx(dot, 'bg-glow')} aria-hidden="true" /> I dag
       </li>
       <li>Uten ring: hviledag</li>
     </ul>

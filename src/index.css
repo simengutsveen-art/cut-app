@@ -1,59 +1,81 @@
 @import 'tailwindcss';
 
+/* Manrope følger med appen, så skriften virker uten nett. */
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 200 800;
+  src: url('@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2') format('woff2');
+}
+
 /*
- * Designsystem for Cut.
- * Rolig og flatt: mørkt tema er standard (treningssenter). Nøytral, nesten svart bakgrunn, litt
- * lysere kort med tynn kant, én volt-aksent (gulgrønn). Grønn/gul/rød bare som status.
- * Grafseriene er validert for fargeblindhet.
+ * Designsystem for Cut: «Cockpit».
+ * Frostede kort over en fjord, tynne tall, hvitt som hovedfarge og oransje for «nå». Teal, gul og
+ * rosa er status. Flatene er halvgjennomsiktige: bruk --c-solid der noe må dekke det som er bak.
  */
 :root,
 :root[data-theme='dark'] {
   color-scheme: dark;
-  --c-bg: #111113;
-  --c-surface: #1b1b1e;
-  --c-surface-2: #242428;
-  --c-surface-3: #323237;
-  --c-line: #2a2a2f;
-  --c-hairline: rgb(255 255 255 / 0.08);
-  --c-fg: #ececef;
-  --c-muted: #9a9aa3;
-  --c-accent: #d4f34a;
-  --c-accent-strong: #e3f88a;
-  --c-on-accent: #141a00;
-  --c-good: #4cc38a;
-  --c-warn: #e5b54a;
-  --c-bad: #e8695f;
-  --c-on-status: #0b130f;
-  --c-chart-grid: #2a2a2f;
-  --c-series-1: #2a9cdb;
-  --c-series-2: #d55181;
-  --c-scrim: rgb(0 0 0 / 0.6);
-  --shadow-card: inset 0 0 0 1px var(--card-ring, var(--c-hairline));
+  --c-bg: #182126;
+  --c-solid: #24323a;
+  --c-surface: rgb(27 39 46 / 0.72);
+  --c-surface-2: rgb(255 255 255 / 0.1);
+  --c-surface-3: rgb(255 255 255 / 0.18);
+  --c-line: rgb(255 255 255 / 0.14);
+  --c-hairline: rgb(255 255 255 / 0.12);
+  --c-fg: #f4f3ef;
+  --c-muted: #c3ccd0;
+  --c-accent: #f4f3ef;
+  --c-accent-strong: #ffffff;
+  --c-on-accent: #172126;
+  --c-glow: #f58a50;
+  --c-on-glow: #1d120b;
+  --c-good: #6fd3c4;
+  --c-warn: #f2c063;
+  --c-bad: #ff9aa6;
+  --c-on-status: #101b1d;
+  --c-chart-grid: rgb(255 255 255 / 0.12);
+  --c-series-1: #f4f3ef;
+  --c-series-2: #f58a50;
+  --c-carbs: #5cc7b8;
+  --c-fat: #f0788a;
+  --c-scrim: rgb(8 13 16 / 0.6);
+  --c-veil: linear-gradient(rgb(18 26 31 / 0.44), rgb(18 26 31 / 0.58));
+  --shadow-card:
+    inset 0 0 0 1px var(--card-ring, var(--c-hairline)), inset 0 1px 0 rgb(255 255 255 / 0.12);
   --shadow-float: inset 0 0 0 1px var(--c-hairline), 0 8px 24px -12px rgb(0 0 0 / 0.6);
 }
 
 :root[data-theme='light'] {
   color-scheme: light;
-  --c-bg: #f2f2f4;
-  --c-surface: #ffffff;
-  --c-surface-2: #ececf0;
-  --c-surface-3: #dcdce2;
-  --c-line: #e2e2e7;
-  --c-hairline: rgb(0 0 0 / 0.08);
-  --c-fg: #111114;
-  --c-muted: #5f5f68;
-  --c-accent: #4f6b00;
-  --c-accent-strong: #405700;
+  --c-bg: #dfe6e8;
+  --c-solid: #f5f7f7;
+  --c-surface: rgb(255 255 255 / 0.76);
+  --c-surface-2: rgb(23 33 38 / 0.07);
+  --c-surface-3: rgb(23 33 38 / 0.15);
+  --c-line: rgb(23 33 38 / 0.14);
+  --c-hairline: rgb(23 33 38 / 0.1);
+  --c-fg: #172126;
+  --c-muted: #43525a;
+  --c-accent: #172126;
+  --c-accent-strong: #2c3a41;
   --c-on-accent: #ffffff;
-  --c-good: #1d7a4c;
-  --c-warn: #8a6100;
-  --c-bad: #c43d35;
+  --c-glow: #a8430f;
+  --c-on-glow: #ffffff;
+  --c-good: #0f5f55;
+  --c-warn: #704c00;
+  --c-bad: #a82a40;
   --c-on-status: #ffffff;
-  --c-chart-grid: #e2e2e7;
-  --c-series-1: #0a7cc4;
-  --c-series-2: #c2417a;
-  --c-scrim: rgb(0 0 0 / 0.35);
-  --shadow-card: inset 0 0 0 1px var(--card-ring, var(--c-hairline));
+  --c-chart-grid: rgb(23 33 38 / 0.12);
+  --c-series-1: #172126;
+  --c-series-2: #a8430f;
+  --c-carbs: #1b7d70;
+  --c-fat: #c2405a;
+  --c-scrim: rgb(23 33 38 / 0.4);
+  --c-veil: linear-gradient(rgb(232 238 240 / 0.74), rgb(232 238 240 / 0.8));
+  --shadow-card:
+    inset 0 0 0 1px var(--card-ring, var(--c-hairline)), inset 0 1px 0 rgb(255 255 255 / 0.7);
   --shadow-float: inset 0 0 0 1px var(--c-hairline), 0 8px 24px -12px rgb(0 0 0 / 0.18);
 }
 
@@ -68,23 +90,24 @@
   --color-accent: var(--c-accent);
   --color-accent-strong: var(--c-accent-strong);
   --color-on-accent: var(--c-on-accent);
+  --color-solid: var(--c-solid);
+  --color-glow: var(--c-glow);
+  --color-on-glow: var(--c-on-glow);
   --color-good: var(--c-good);
   --color-warn: var(--c-warn);
   --color-bad: var(--c-bad);
   --color-on-status: var(--c-on-status);
-  /* iPhone: SF Pro. Tall: SF Pro Rounded (som i Apple Fitness). */
   --font-sans:
-    -apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, 'Segoe UI', Roboto, sans-serif;
-  --font-rounded:
-    ui-rounded, 'SF Pro Rounded', -apple-system, BlinkMacSystemFont, system-ui, 'Segoe UI',
-    sans-serif;
+    'Manrope', -apple-system, BlinkMacSystemFont, system-ui, 'Segoe UI', Roboto, sans-serif;
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 :root {
-  /* Fanelinje langs bunnen, pluss hjemindikatoren på iPhone. */
-  --tabbar-h: 56px;
-  --tabbar-space: calc(var(--tabbar-h) + env(safe-area-inset-bottom));
+  /* Ikonstripa til venstre: 8 px luft, 52 px stripe, 8 px luft til innholdet. */
+  --rail-w: 52px;
+  --rail-left: calc(env(safe-area-inset-left) + 8px);
+  --rail-space: calc(var(--rail-left) + var(--rail-w) + 8px);
+  --bottom-space: env(safe-area-inset-bottom);
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -99,7 +122,6 @@
   body {
     margin: 0;
     min-height: 100dvh;
-    background: var(--c-bg);
     color: var(--c-fg);
     font-family: var(--font-sans);
     letter-spacing: -0.005em;
@@ -107,6 +129,19 @@
     -webkit-tap-highlight-color: transparent;
     -webkit-font-smoothing: antialiased;
     overflow-x: clip;
+  }
+
+  /* Fjorden bak hele appen. Eget fast lag, fordi iOS ikke støtter background-attachment: fixed. */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    height: 100lvh;
+    z-index: -1;
+    background:
+      var(--c-veil),
+      url('./assets/fjord.jpg') center / cover no-repeat;
+    pointer-events: none;
   }
 
   h1,
@@ -143,7 +178,7 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--c-accent);
+    outline: 2px solid var(--c-glow);
     outline-offset: 3px;
   }
 
@@ -155,11 +190,10 @@
 @layer components {
   /* ---------- Typografi ---------- */
 
-  /* Tall: avrundet, tabellsifre, litt tettere. */
+  /* Tall: tabellsifre, litt tettere. Store tall settes tynt (font-light). */
   .num {
-    font-family: var(--font-rounded);
     font-variant-numeric: tabular-nums;
-    letter-spacing: -0.02em;
+    letter-spacing: -0.03em;
   }
 
   /* Liten forklarende tekst over en tittel. Vanlige bokstaver, ikke versaler. */
@@ -174,11 +208,14 @@
   .surface {
     background: var(--c-surface);
     box-shadow: var(--shadow-card);
+    -webkit-backdrop-filter: blur(14px) saturate(1.2);
+    backdrop-filter: blur(14px) saturate(1.2);
   }
 
-  /* Flytende elementer (pausetimer, oppdateringsvarsel). Ensfarget, ingen uskarphet. */
-  .glass {
-    background: var(--c-surface-2);
+  /* Ark og flytende elementer (pausetimer, varsler). Tett nok til å leses over annet innhold. */
+  .glass,
+  .surface-solid {
+    background: var(--c-solid);
     box-shadow: var(--shadow-float);
   }
 
@@ -274,20 +311,43 @@
   padding-bottom: env(safe-area-inset-bottom);
 }
 
-/* Plass til fanelinja (og pausetimeren når den vises). */
-.pb-tabbar {
-  padding-bottom: calc(var(--tabbar-space) + 24px);
+/* Sidemarger. Skallet med ikonstripe setter egne verdier. */
+.page-x {
+  padding-inline: var(--page-l, 16px) var(--page-r, 16px);
 }
 
-.pb-tabbar-timer {
-  padding-bottom: calc(var(--tabbar-space) + 104px);
+.with-rail {
+  --page-l: 0px;
+  --page-r: 12px;
+  padding-left: var(--rail-space);
 }
 
-.bottom-tabbar {
-  bottom: calc(var(--tabbar-space) + 8px);
+.left-rail {
+  left: var(--rail-space);
 }
 
-.sticky-above-tabbar {
+/* Luft nederst (og plass til pausetimeren når den vises). */
+.pb-shell {
+  padding-bottom: calc(var(--bottom-space) + 28px);
+}
+
+.pb-shell-dock {
+  padding-bottom: calc(var(--bottom-space) + 108px);
+}
+
+.bottom-dock {
+  bottom: calc(var(--bottom-space) + 8px);
+}
+
+.sticky-bottom {
   position: sticky;
-  bottom: calc(var(--tabbar-space) + 8px);
+  bottom: calc(var(--bottom-space) + 8px);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .surface {
+    background: var(--c-solid);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
 }

@@ -17,7 +17,7 @@ test('banner på I dag viser veien til Hjem-skjermen, og kan skjules', async ({ 
   await banner.getByRole('button', { name: 'Skjul' }).click();
   await expect(banner).toHaveCount(0);
   await page.reload();
-  await expect(page.getByRole('heading', { level: 1 })).toContainText('Uke 1');
+  await expect(page.getByTestId('plan-status')).toContainText('Uke 1');
   await expect(banner).toHaveCount(0);
 });
 
@@ -75,7 +75,7 @@ test('ingen banner når appen kjører fra Hjem-skjermen', async ({ page }) => {
         : original(query);
   });
   await startApp(page);
-  await expect(page.getByRole('heading', { level: 1 })).toContainText('Uke 1');
+  await expect(page.getByTestId('plan-status')).toContainText('Uke 1');
   await expect(page.getByRole('region', { name: 'Installer appen' })).toHaveCount(0);
 });
 

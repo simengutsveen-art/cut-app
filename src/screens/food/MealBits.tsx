@@ -119,7 +119,7 @@ export function MacroLine({
           · {formatNumber(totals.carbs, 1)} g karbo · {formatNumber(totals.fat, 1)} g fett
         </>
       )}{' '}
-      · {fmtNok(totals.priceNok)}
+      · <span className="whitespace-nowrap">{fmtNok(totals.priceNok)}</span>
     </span>
   );
 }
@@ -143,9 +143,9 @@ export function MacroGrid({ totals }: { totals: Totals }) {
   return (
     <dl className="grid grid-cols-4 gap-2">
       {items.map((i) => (
-        <div key={i.label} className="rounded-xl bg-surface-2 px-2 py-2 text-center">
+        <div key={i.label} className="rounded-xl bg-surface-2 px-1 py-2 text-center">
           <dt className="text-xs text-muted">{i.label}</dt>
-          <dd className="tabular text-lg font-bold">{i.value}</dd>
+          <dd className="num text-[15px] whitespace-nowrap font-medium">{i.value}</dd>
         </div>
       ))}
     </dl>

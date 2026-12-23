@@ -256,11 +256,11 @@ export function SetupScreen() {
             aria-valuenow={index + 1}
           >
             <div
-              className="h-full rounded-full bg-accent transition-[width] duration-500"
+              className="h-full rounded-full bg-glow transition-[width] duration-500"
               style={{ width: `${((index + 1) / STEPS.length) * 100}%` }}
             />
           </div>
-          <h1 className="mt-4 text-[28px] leading-tight font-bold tracking-[-0.02em]">{title}</h1>
+          <h1 className="mt-4 text-[28px] leading-tight font-medium tracking-[-0.03em]">{title}</h1>
           <p className="mt-1.5 text-[15px] text-muted">{subtitle}</p>
         </header>
 
@@ -272,7 +272,7 @@ export function SetupScreen() {
         {step === 'oppsummering' && <SummaryStep draft={draft} update={update} />}
       </Page>
 
-      <div className="fixed inset-x-0 bottom-0 z-20 border-t border-[var(--c-hairline)] bg-bg px-4 pt-3 pb-[max(14px,env(safe-area-inset-bottom))]">
+      <div className="fixed inset-x-0 bottom-0 z-20 border-t border-[var(--c-hairline)] bg-solid px-4 pt-3 pb-[max(14px,env(safe-area-inset-bottom))]">
         <div className="mx-auto flex max-w-xl flex-col gap-2">
           {error && (
             <p className="text-[14px] font-medium text-bad" role="alert">
@@ -337,7 +337,7 @@ function Welcome({
           height={72}
           className="h-[72px] w-[72px] rounded-[18px]"
         />
-        <h1 className="mt-6 text-[32px] leading-tight font-bold tracking-[-0.02em]">
+        <h1 className="mt-6 text-[32px] leading-tight font-medium tracking-[-0.03em]">
           Velkommen til Cut
         </h1>
         <p className="mt-3 text-[17px] leading-snug text-muted">
@@ -732,12 +732,7 @@ function SessionExercises({
             .filter((e) => !!e)
             .slice(0, 3)
             .map((e) => (
-              <ExerciseThumb
-                key={e.id}
-                subject={e}
-                size={36}
-                className="ring-[3px] ring-[var(--c-surface)]"
-              />
+              <ExerciseThumb key={e.id} subject={e} size={36} className="ring-[3px] ring-solid" />
             ))}
         </span>
         <span className="min-w-0 flex-1">
@@ -852,7 +847,7 @@ function SummaryStep({ draft, update }: StepProps) {
     <div className="flex flex-col gap-3">
       <Card aria-label="Kalorier">
         <p className="eyebrow">Kalorier per dag</p>
-        <p className="num mt-1 text-[34px] leading-none font-bold">
+        <p className="num mt-1 text-[34px] leading-none font-light">
           {formatNumber(kcal)} <span className="text-[17px] font-semibold text-muted">kcal</span>
         </p>
         <p className="mt-2 text-[14px] text-muted">
