@@ -27,7 +27,7 @@ for (const { file, size, padding } of targets) {
   );
   await page.setViewportSize({ width: size, height: size });
   await page.setContent(
-    `<html><body style="margin:0;background:#090b0f;display:flex;align-items:center;justify-content:center;width:${size}px;height:${size}px">
+    `<html><body style="margin:0;background:#182126;display:flex;align-items:center;justify-content:center;width:${size}px;height:${size}px">
       <div style="width:${size}px;height:${size}px">${art.replace('<svg ', `<svg width="${size}" height="${size}" `)}</div>
     </body></html>`,
   );

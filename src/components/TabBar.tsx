@@ -10,16 +10,16 @@ const tabs = [
   { to: '/mer', label: 'Mer', Icon: IconMore, end: false },
 ];
 
-/** Ikonstripa til venstre. Aktiv fane er en hvit sirkel, og «Mer» ligger nederst. */
+/** Flytende menylinje midt på, litt over bunnen av skjermen. Aktiv fane er en hvit pille. */
 export function TabBar() {
   return (
     <nav
       aria-label="Hovedmeny"
-      className="surface fixed top-[calc(env(safe-area-inset-top)+12px)] bottom-[calc(var(--bottom-space)+12px)] left-[var(--rail-left)] z-40 w-[var(--rail-w)] rounded-[26px] p-1"
+      className="floating-nav surface fixed left-1/2 z-40 -translate-x-1/2 rounded-full p-1.5"
     >
-      <ul className="flex h-full flex-col gap-1.5">
+      <ul className="flex h-full gap-1">
         {tabs.map(({ to, label, Icon, end }) => (
-          <li key={to} className="last:mt-auto">
+          <li key={to}>
             <NavLink
               to={to}
               end={end}
@@ -27,7 +27,7 @@ export function TabBar() {
               title={label}
               className={({ isActive }) =>
                 cx(
-                  'pressable flex h-11 w-11 items-center justify-center rounded-full',
+                  'pressable flex h-11 w-14 items-center justify-center rounded-full',
                   isActive ? 'bg-accent text-on-accent' : 'text-fg hover:bg-surface-2',
                 )
               }

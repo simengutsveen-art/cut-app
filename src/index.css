@@ -103,11 +103,10 @@
 }
 
 :root {
-  /* Ikonstripa til venstre: 8 px luft, 52 px stripe, 8 px luft til innholdet. */
-  --rail-w: 52px;
-  --rail-left: calc(env(safe-area-inset-left) + 8px);
-  --rail-space: calc(var(--rail-left) + var(--rail-w) + 8px);
-  --bottom-space: env(safe-area-inset-bottom);
+  /* Den flytende menylinja: 56 px høy, minst 12 px over bunnen og klar av hjemstreken på iPhone. */
+  --nav-h: 56px;
+  --nav-bottom: max(12px, calc(env(safe-area-inset-bottom) - 8px));
+  --bottom-space: calc(var(--nav-bottom) + var(--nav-h));
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -311,22 +310,18 @@
   padding-bottom: env(safe-area-inset-bottom);
 }
 
-/* Sidemarger. Skallet med ikonstripe setter egne verdier. */
 .page-x {
-  padding-inline: var(--page-l, 16px) var(--page-r, 16px);
+  padding-inline: max(16px, env(safe-area-inset-left)) max(16px, env(safe-area-inset-right));
 }
 
-.with-rail {
-  --page-l: 0px;
-  --page-r: 12px;
-  padding-left: var(--rail-space);
+/* Tettere enn kortene, fordi innhold ruller under. */
+.floating-nav {
+  background: color-mix(in srgb, var(--c-solid) 90%, transparent);
+  bottom: var(--nav-bottom);
+  height: var(--nav-h);
 }
 
-.left-rail {
-  left: var(--rail-space);
-}
-
-/* Luft nederst (og plass til pausetimeren når den vises). */
+/* Luft nederst, over menylinja (og plass til pausetimeren når den vises). */
 .pb-shell {
   padding-bottom: calc(var(--bottom-space) + 28px);
 }

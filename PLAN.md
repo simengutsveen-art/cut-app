@@ -181,6 +181,14 @@ Etter hver milepæl: `npm run check` (typecheck → lint → test → build → 
 - **Flatene er halvgjennomsiktige.** Bruk `--c-solid` der noe må dekke det som er bak (ark, varsler,
   pausetimer og kanter rundt miniatyrbilder).
 
+## Menylinje nederst og nytt ikon (24.12.2026)
+
+- **Menylinja** er flyttet fra ikonstripa til venstre til en flytende linje midt på, litt over bunnen
+  (`--nav-h` og `--nav-bottom` i `src/index.css`). Innholdet har fått full bredde igjen. Pausetimeren
+  og lagreknappene ligger rett over linja.
+- **Appikonet** (`public/icons/icon.svg`) er en C som måler i hvitt med oransje «nå»-punkt over
+  fjorden. PNG-ene lages med `npm run icons`.
+
 ## TODO
 
 - **Krydder, hvitløk, chili, karri og buljongterning** står i oppskriftsstegene, men finnes ikke som

@@ -58,6 +58,21 @@ test('ingen horisontal scrolling på 375 px bredde', async ({ page }) => {
   }
 });
 
+test('menylinja flyter midt på, litt over bunnen av skjermen', async ({ page }) => {
+  await startApp(page);
+  const box = (await page.getByRole('navigation', { name: 'Hovedmeny' }).boundingBox())!;
+  const gap = 740 - (box.y + box.height);
+  expect(gap).toBeGreaterThanOrEqual(8);
+  expect(gap).toBeLessThanOrEqual(20);
+  expect(Math.abs(box.x + box.width / 2 - 375 / 2)).toBeLessThanOrEqual(1);
+  // Siste innhold på siden skal kunne rulles klar av linja.
+  await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+  const contentBottom = await page.evaluate(
+    () => document.querySelector('main > *')!.getBoundingClientRect().bottom,
+  );
+  expect(contentBottom).toBeLessThanOrEqual(box.y);
+});
+
 test('trykkflater er minst 44 × 44 px i fanelinja og økta', async ({ page }) => {
   await startApp(page);
   const tabs = page.getByRole('navigation', { name: 'Hovedmeny' }).getByRole('link');
@@ -71,7 +86,7 @@ test('trykkflater er minst 44 × 44 px i fanelinja og økta', async ({ page }) =
     expect(box.height).toBeGreaterThanOrEqual(44);
     expect(box.width).toBeGreaterThanOrEqual(44);
   }
-  // Vekter med desimal må vises helt, også med ikonstripa ved siden av.
+  // Vekter med desimal må vises helt.
   const kg = page.getByRole('textbox', { name: 'Kg', exact: true }).first();
   await kg.fill('102,5');
   await kg.blur();

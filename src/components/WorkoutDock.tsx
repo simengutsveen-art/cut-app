@@ -16,7 +16,7 @@ import { persist } from '../lib/saveErrors';
 const REST_DONE_VISIBLE_MS = 60_000;
 
 /**
- * Fast felt nederst, til høyre for ikonstripa: pausetimer når den går, ellers «Økt pågår».
+ * Fast felt rett over menylinja: pausetimer når den går, ellers «Økt pågår».
  * Timeren bruker tidsstempler, så den viser riktig tid etter at skjermen har vært låst.
  */
 export function WorkoutDock({ onVisibleChange }: { onVisibleChange?: (visible: boolean) => void }) {
@@ -33,7 +33,7 @@ export function WorkoutDock({ onVisibleChange }: { onVisibleChange?: (visible: b
   // En ferdig pause vises i ett minutt. Etterpå vises «Økt pågår» igjen.
   const showTimer = !!active.rest && now < active.rest.endsAt + REST_DONE_VISIBLE_MS;
   return (
-    <div className="bottom-dock left-rail fixed right-3 z-30">
+    <div className="bottom-dock page-x fixed inset-x-0 z-30">
       <div className="mx-auto max-w-xl">
         {showTimer ? (
           <RestTimer log={active} />
